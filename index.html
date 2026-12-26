@@ -205,6 +205,63 @@
       background: var(--mist)
     }
 
+    /* Mitra */
+    .mitra-wrap {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)
+    }
+
+    .mitra-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: mitra-scroll 42s linear infinite
+    }
+
+    .mitra-wrap:hover .mitra-track,
+    .mitra-wrap:focus-within .mitra-track {
+      animation-play-state: paused
+    }
+
+    .mitra-item {
+      flex: none;
+      width: 176px;
+      height: 112px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 14px 18px;
+      display: grid;
+      place-items: center
+    }
+
+    .mitra-item img {
+      max-width: 100%;
+      max-height: 82px;
+      width: auto;
+      height: auto;
+      object-fit: contain
+    }
+
+    @keyframes mitra-scroll {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .mitra-wrap {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none
+      }
+
+      .mitra-track {
+        animation: none
+      }
+    }
+
     /* Header */
     .skip {
       position: absolute;
@@ -1126,6 +1183,18 @@
       </div>
     </section>
 
+    <section id="mitra" class="mist">
+      <div class="wrap">
+        <div class="intro">
+          <h2 data-i18n="partners_title">Mitra Kami</h2>
+          <p data-i18n="partners_intro">Dipercaya oleh berbagai pelaku usaha, lembaga, dan instansi.</p>
+        </div>
+        <div class="mitra-wrap">
+          <ul class="mitra-track" id="daftar-mitra"></ul>
+        </div>
+      </div>
+    </section>
+
     <section id="cara-kerja" class="steps-sec">
       <div class="wrap">
         <div class="intro">
@@ -1345,6 +1414,8 @@
         why3_desc: "Anda menerima rincian biaya jasa dan biaya resmi sebelum mulai.",
         why4_title: "Layanan sesuai kebutuhan",
         why4_desc: "Kami mulai dari kegiatan usaha Anda, lalu menentukan apa yang perlu diurus.",
+        partners_title: "Mitra Kami",
+        partners_intro: "Dipercaya oleh berbagai pelaku usaha, lembaga, dan instansi.",
         steps_title: "Empat langkah dari tanya sampai selesai",
         step1_title: "Ceritakan kebutuhan",
         step1_desc: "Hubungi kami lewat WhatsApp. Konsultasi awal gratis.",
@@ -1445,6 +1516,8 @@
         why3_desc: "You receive a clear breakdown of service and official fees before we begin.",
         why4_title: "Tailored to your needs",
         why4_desc: "We start from your business activities and determine exactly what needs to be processed.",
+        partners_title: "Our Partners",
+        partners_intro: "Trusted by businesses, institutions, and organizations.",
         steps_title: "Four steps from inquiry to completion",
         step1_title: "Share your needs",
         step1_desc: "Reach out via WhatsApp. Your initial consultation is free.",
@@ -1482,6 +1555,35 @@
     };
 
     const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+    const MITRA = [
+      ["gambar/mitra/hidayatullah.jpg", "Hidayatullah"],
+      ["gambar/mitra/jayakarta-halal-center.png", "Jayakarta Halal Center"],
+      ["gambar/mitra/noor-al-sidra.png", "Noor Al Sidra"],
+      ["gambar/mitra/abu-muslim-partners.jpg", "Abu Muslim & Partners"],
+      ["gambar/mitra/pondok-tahfidz-jayakarta.png", "Pondok Tahfidz Global Hidayatullah Jayakarta"],
+      ["gambar/mitra/mulia-mandiri.jpg", "PT. Mulia Mandiri Nusantara Raya"],
+      ["gambar/mitra/berkat-unggulutama.jpg", "PT. Berkat Unggulutama Indonesia"],
+      ["gambar/mitra/bgn-sppg.jpg", "Badan Gizi Nasional SPPG"],
+      ["gambar/mitra/diza-foods.png", "Diza Foods"],
+      ["gambar/mitra/nusa-sari-pangan.png", "Nusa Sari Pangan"],
+      ["gambar/mitra/pakocha.png", "Pakocha"],
+      ["gambar/mitra/mie-ayam-bang-ade.png", "Mie Ayam Chili Oil Bang Ade"],
+      ["gambar/mitra/bakmi-hejo.png", "Bakmi Hejo"],
+      ["gambar/mitra/seoul-tteoki.jpg", "Seoul Tteoki"],
+      ["gambar/mitra/kebuli-bin-jafar.png", "Kebuli Bin Jafar"]
+    ];
+    const mitraTrack = $("#daftar-mitra");
+    [...MITRA, ...MITRA].forEach(([src, alt], idx) => {
+      const li = document.createElement("li");
+      li.className = "mitra-item";
+      if (idx >= MITRA.length) li.setAttribute("aria-hidden", "true");
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = idx >= MITRA.length ? "" : alt;
+      img.loading = "lazy";
+      li.append(img);
+      mitraTrack.append(li);
+    });
     const nav = $("#nav"), menu = $(".menu");
     let currentLang = "id";
     let timer;
