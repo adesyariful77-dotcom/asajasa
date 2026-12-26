@@ -648,8 +648,8 @@
 
   <main class="wrap" id="admin-view" hidden>
     <div class="notice">
-      <div>
-        <strong>Sinkronisasi Otomatis:</strong> Perubahan artikel, foto, &amp; logo mitra langsung muncul di halaman utama pada browser ini. Untuk menerbitkan ke semua pengunjung di server <code>asajasa.my.id</code>, klik <strong>Unduh articles-data.js</strong> lalu unggah ke folder utama website.
+      <div id="sync-status">
+        <strong>Memeriksa koneksi server...</strong>
       </div>
       <button type="button" class="btn btn-outline btn-sm" id="btn-reset">Reset Default</button>
     </div>
@@ -823,12 +823,14 @@
   <script>
     const PASS_KEY = "asajasa_admin_pass";
     const AUTH_KEY = "asajasa_admin_auth";
+    const SESSION_PASS_KEY = "asajasa_admin_session_pass";
     const $ = s => document.querySelector(s);
     const $$ = s => document.querySelectorAll(s);
 
     let articles = [];
     let editingId = null;
     let toastTimer = null;
+    let cloudConnected = false;
 
     function resolvePreviewSrc(src) {
       if (!src) return "../gambar/layanan-web.jpg";
@@ -848,6 +850,73 @@
       toastTimer = setTimeout(() => { t.hidden = true; }, 3500);
     }
 
+    function updateSyncBanner(isCloud) {
+      cloudConnected = isCloud;
+      const el = $("#sync-status");
+      if (!el) return;
+      if (isCloud) {
+        el.innerHTML = '<strong>🟢 Terhubung ke Server Vercel:</strong> Setiap perubahan artikel, foto, &amp; logo mitra otomatis tersimpan dan langsung tayang di <code>asajasa.my.id</code> untuk semua pengunjung.';
+      } else {
+        el.innerHTML = '<strong>🟡 Mode Lokal (Database Vercel belum dihubungkan):</strong> Perubahan hanya tersimpan di browser ini. Hubungkan <strong>Upstash Redis</strong> di Vercel agar langsung tayang untuk semua pengunjung, atau klik <strong>Unduh articles-data.js</strong>.';
+      }
+    }
+
+    async function syncFromCloud() {
+      if (!/^https?:$/.test(location.protocol)) {
+        updateSyncBanner(false);
+        return;
+      }
+      try {
+        const resp = await fetch("/api/site-data", { cache: "no-store" });
+        if (!resp.ok) throw new Error();
+        const data = await resp.json();
+        if (!data || !data.configured) {
+          updateSyncBanner(false);
+          return;
+        }
+        updateSyncBanner(true);
+        if (Array.isArray(data.articles)) {
+          articles = data.articles;
+          window.AsaArtikelStore.saveAll(articles);
+          renderList();
+        }
+        if (Array.isArray(data.mitra)) {
+          mitraList = data.mitra;
+          window.AsaMitraStore.saveAll(mitraList);
+          renderMitraList();
+        }
+      } catch (e) {
+        updateSyncBanner(false);
+      }
+    }
+
+    async function pushToCloud(msg) {
+      if (!cloudConnected) {
+        if (msg) showToast(msg);
+        return;
+      }
+      try {
+        const pass = sessionStorage.getItem(SESSION_PASS_KEY) || getAdminPass();
+        const resp = await fetch("/api/site-data", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            password: pass,
+            articles,
+            mitra: mitraList
+          })
+        });
+        if (resp.status === 401) {
+          alert("Password admin tidak cocok dengan ADMIN_PASSWORD di server Vercel.");
+          return;
+        }
+        if (!resp.ok) throw new Error("Server error " + resp.status);
+        showToast((msg || "Tersimpan") + " (Live di website!)");
+      } catch (e) {
+        showToast((msg || "Tersimpan") + " (Gagal sinkron ke server, cek koneksi)");
+      }
+    }
+
     function setAuthenticated(ok) {
       $("#login-view").hidden = ok;
       $("#admin-view").hidden = !ok;
@@ -858,14 +927,18 @@
         resetForm();
         loadMitra();
         resetMitraForm();
+        syncFromCloud();
       } else {
         sessionStorage.removeItem(AUTH_KEY);
+        sessionStorage.removeItem(SESSION_PASS_KEY);
       }
     }
 
     $("#login-form").addEventListener("submit", e => {
       e.preventDefault();
-      if ($("#login-pass").value === getAdminPass()) {
+      const entered = $("#login-pass").value;
+      if (entered === getAdminPass()) {
+        sessionStorage.setItem(SESSION_PASS_KEY, entered);
         $("#login-err").hidden = true;
         $("#login-pass").value = "";
         setAuthenticated(true);
@@ -895,7 +968,7 @@
     function persistArticles(msg) {
       window.AsaArtikelStore.saveAll(articles);
       renderList();
-      if (msg) showToast(msg);
+      pushToCloud(msg);
     }
 
     function renderList() {
@@ -1163,7 +1236,7 @@
       mitraList = window.AsaMitraStore.reset();
       resetForm();
       resetMitraForm();
-      showToast("Artikel & logo mitra dikembalikan ke default.");
+      pushToCloud("Artikel & logo mitra dikembalikan ke default.");
     });
 
     /* ===== KELOLA LOGO MITRA ===== */
@@ -1187,7 +1260,7 @@
     function persistMitra(msg) {
       window.AsaMitraStore.saveAll(mitraList);
       renderMitraList();
-      if (msg) showToast(msg);
+      pushToCloud(msg);
     }
 
     function renderMitraList() {

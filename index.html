@@ -2351,6 +2351,23 @@
     let savedLang = "id";
     try { savedLang = localStorage.getItem("asajasa_lang") || "id"; } catch (e) {}
     setLang(paramLang === "en" || paramLang === "id" ? paramLang : savedLang);
+
+    if (/^https?:$/.test(location.protocol)) {
+      fetch("/api/site-data", { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data || !data.configured) return;
+          if (Array.isArray(data.articles)) {
+            window.AsaArtikelStore.saveAll(data.articles);
+            renderArticles(currentLang);
+          }
+          if (Array.isArray(data.mitra)) {
+            window.AsaMitraStore.saveAll(data.mitra);
+            renderMitra();
+          }
+        })
+        .catch(() => {});
+    }
   </script>
 </body>
 
