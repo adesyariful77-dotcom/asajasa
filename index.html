@@ -1,386 +1,1237 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asa Jasa · Izin Usaha, Sertifikasi & Web Development</title>
-<meta name="description" content="Asa Jasa membantu pendirian perusahaan, perizinan usaha, pendaftaran merek, sertifikasi halal BPJPH, ISO & SNI, serta pembuatan website.">
-<link rel="icon" href="gambar/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asa Jasa · Izin Usaha, Sertifikasi & Web Development</title>
+  <meta name="description"
+    content="Asa Jasa membantu pendirian perusahaan, perizinan usaha, pendaftaran merek, sertifikasi halal BPJPH, ISO & SNI, serta pembuatan website.">
+  <link rel="icon" href="gambar/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
-<script>
-/* ===== DATA USAHA: ganti di sini, seluruh halaman ikut berubah ===== */
-const USAHA = {
-  whatsapp: "6285196115669",   // awali 62, tanpa + dan spasi
-  email: "",
-  alamat: "Jl. Kelurahan Pondok Rajeg No. 35, Pondok Rajeg, Cibinong, Bogor, 16914",
-  jam: "08.00 - 17.00 WIB"
-};
-</script>
+  <script>
+    /* ===== DATA USAHA: ganti di sini, seluruh halaman ikut berubah ===== */
+    const USAHA = {
+      whatsapp: "6285196115669",   // awali 62, tanpa + dan spasi
+      email: "",
+      alamat: "Jl. Kelurahan Pondok Rajeg No. 35, Pondok Rajeg, Cibinong, Bogor, 16914",
+      jam: "08.00 - 17.00 WIB"
+    };
+  </script>
 
-<style>
-:root{
-  --navy:#04164a; --navy-2:#0a2a6b; --blue:#0a56a8; --gold:#e9b321; --gold-dark:#8a6200;
-  --ink:#14213f; --muted:#4d5a78; --line:#d9e1ee; --mist:#f2f6fb; --white:#fff;
-  --wa:#25d366; --r:6px;
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font:400 1rem/1.65 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--white)}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-a{color:inherit}
-ul,ol{list-style:none;padding:0}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-h1,h2,h3{line-height:1.18;color:var(--navy);text-wrap:balance}
-h1{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:800;letter-spacing:-.025em}
-h2{font-size:clamp(1.65rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.02em}
-h3{font-size:1.17rem;font-weight:700}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-section{padding-block:clamp(60px,8vw,100px)}
-.intro{max-width:620px;margin-bottom:40px}
-.intro p{color:var(--muted);margin-top:12px}
-.mist{background:var(--mist)}
+  <style>
+    :root {
+      --navy: #04164a;
+      --navy-2: #0a2a6b;
+      --blue: #0a56a8;
+      --gold: #e9b321;
+      --gold-dark: #8a6200;
+      --ink: #14213f;
+      --muted: #4d5a78;
+      --line: #d9e1ee;
+      --mist: #f2f6fb;
+      --white: #fff;
+      --wa: #25d366;
+      --r: 6px;
+    }
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 22px;border-radius:var(--r);font-weight:700;text-decoration:none;border:2px solid transparent;transition:background .18s,border-color .18s}
-.btn svg{width:21px;height:21px;flex:none}
-.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#f7c743}
-.btn-line{border-color:#7f93c4;color:#fff}.btn-line:hover{border-color:#fff}
-.btn-wa{background:var(--wa);color:#04240f}.btn-wa:hover{background:#43e07d}
-.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--blue)}
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
 
-/* Header */
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:28px;min-height:80px}
-.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-.brand img:first-child{height:50px;width:auto}
-.brand img:last-child{height:19px;width:auto}
-nav{display:flex;align-items:center;gap:26px}
-nav a:not(.btn){text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 0;border-bottom:2px solid transparent}
-nav a:not(.btn):hover{border-color:var(--gold)}
-.menu{display:none;width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--navy);cursor:pointer}
-.menu svg{width:24px;margin:auto}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px
+    }
 
-/* Pembuka */
-.hero{background:linear-gradient(115deg,var(--navy) 30%,#052259);color:#dbe5fa;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,84px);align-items:center}
-.hero h1{color:#fff}
-.hero p.lead{font-size:1.12rem;max-width:34em;margin:20px 0 30px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.note{margin-top:30px;padding-left:16px;border-left:3px solid var(--gold);font-size:.9rem;max-width:42em;color:#c3d0ee}
-.hero{padding-bottom:0}
-.hero .wrap{align-items:end}
-.hero .wrap>div{position:relative;z-index:1}
-.hero .wrap>div{align-self:center;padding-bottom:clamp(60px,8vw,100px)}
-.founder{position:relative;isolation:isolate;text-align:center}
-.founder::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:40%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#8fbcf2 0,#5c93d8cc 28%,#2c64b566 58%,transparent)}
-.founder img{width:auto;height:clamp(440px,45vw,580px);margin:0 auto;-webkit-mask-image:linear-gradient(#000 62%,transparent 92%);mask-image:linear-gradient(#000 62%,transparent 92%)}
-.founder figcaption{position:relative;margin-top:-58px;padding-bottom:36px;color:#dbe5fa;font-weight:600}
-.founder strong{display:block;font-size:clamp(1.12rem,1.7vw,1.32rem);line-height:1.35;color:#fff}
-.founder strong::after{content:"";display:block;width:44px;height:3px;margin:9px auto 7px;background:var(--gold)}
+    body {
+      font: 400 1rem/1.65 "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--white)
+    }
 
-/* Jalur */
-.paths{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--navy)}
-.paths a{display:flex;flex-direction:column;gap:10px;padding:28px 28px 26px 0;text-decoration:none}
-.paths a+a{padding-left:28px;border-left:1px solid var(--line)}
-.paths p{color:var(--muted)}
-.more{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:700}
-a:hover>.more,a:hover .more{text-decoration:underline;text-underline-offset:4px}
+    img,
+    svg {
+      display: block;
+      max-width: 100%
+    }
 
-/* Layanan */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:border-color .18s}
-.card:hover{border-color:var(--blue)}
-.art{background:var(--navy-2);aspect-ratio:16/9;overflow:hidden}
-.art img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
-.card:hover .art img{transform:scale(1.03)}
-.body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
-.body p{color:var(--muted);font-size:.97rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags li{background:var(--mist);color:var(--blue);font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:4px}
+    img {
+      height: auto
+    }
 
-/* Keunggulan + langkah */
-.why{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px)}
-.why dl{display:grid;grid-template-columns:1fr 1fr;gap:30px 36px}
-.why dt{font-weight:700;color:var(--navy);font-size:1.08rem;padding-top:14px;border-top:3px solid var(--gold)}
-.why dd{margin:6px 0 0;color:var(--muted)}
-.steps-sec{background:var(--navy);color:#c9d6f3}
-.steps-sec h2,.steps-sec h3{color:#fff}
-.steps-sec .intro p{color:#c9d6f3}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:block;font-size:2.3rem;font-weight:800;line-height:1;color:var(--gold);padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #35508f}
-.steps p{margin-top:8px;font-size:.97rem}
+    a {
+      color: inherit
+    }
 
-/* Harga */
-.price{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
-.price a{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:20px;align-items:center;padding:16px 22px;text-decoration:none;border-top:1px solid var(--line)}
-.price li:first-child a{border-top:0}
-.price a:hover{background:#eaf1fb}
-.price b{color:var(--navy)}
-.price span{color:var(--muted);font-size:.95rem}
-.price em{font-style:normal;font-weight:700;color:var(--blue);white-space:nowrap}
-.small{margin-top:16px;color:var(--muted);font-size:.9rem;max-width:70ch}
+    ul,
+    ol {
+      list-style: none;
+      padding: 0
+    }
 
-/* Testimoni */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.quotes li{border:2px dashed #b9c6dd;border-radius:var(--r);padding:24px}
-.quotes b{display:inline-block;background:#fff2cc;color:#6b4c00;font-size:.82rem;padding:2px 10px;border-radius:4px;margin-bottom:12px}
-.quotes p{color:var(--muted)}
+    .wrap {
+      width: min(1160px, 100% - 40px);
+      margin-inline: auto
+    }
 
-/* FAQ */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,6vw,80px)}
-details{border-top:1px solid #c5d1e4}details:last-child{border-bottom:1px solid #c5d1e4}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700;color:var(--navy)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--gold-dark)}
-details[open] summary::after{content:"–"}
-details p{padding:0 36px 20px 0;color:var(--muted)}
+    h1,
+    h2,
+    h3 {
+      line-height: 1.18;
+      color: var(--navy);
+      text-wrap: balance
+    }
 
-/* Kontak */
-.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
-.contact p{color:var(--muted);margin:14px 0 26px;max-width:32em}
-.contact dl>div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
-.contact dt{font-weight:700;color:var(--navy)}
-.contact dd{margin:0;overflow-wrap:anywhere}
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -.025em
+    }
 
-footer{background:var(--mist);border-top:1px solid var(--line);padding:44px 0 100px}
-footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
-footer img{width:210px}
-footer p{color:var(--muted);font-size:.92rem;max-width:68ch}
-footer p+p{margin-top:10px}
+    h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.02em
+    }
 
-.float{position:fixed;right:20px;bottom:20px;z-index:15;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #04164a40}
-.float svg{width:32px;height:32px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);background:var(--navy);color:#fff;border:1px solid var(--gold);padding:14px 20px;border-radius:var(--r);z-index:30}
+    h3 {
+      font-size: 1.17rem;
+      font-weight: 700
+    }
 
-@media(max-width:940px){
-  .menu{display:block}
-  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px 22px;flex-direction:column;align-items:stretch;gap:0}
-  nav.open{display:flex}
-  nav a:not(.btn){padding:13px 0;border-bottom:1px solid var(--line)}
-  nav .btn{margin-top:16px}
-  .hero .wrap,.why,.faq,.contact{grid-template-columns:1fr}
-  .cards,.steps{grid-template-columns:1fr 1fr}
-  .paths,.quotes{grid-template-columns:1fr}
-  .paths a,.paths a+a{padding:22px 0;border-left:0}
-  .paths a+a{border-top:1px solid var(--line)}
-}
-@media(max-width:620px){
-  .bar{min-height:70px}.brand img:first-child{height:42px}.brand img:last-child{height:16px}
-  .cards,.steps,.why dl{grid-template-columns:1fr}
-  .cta .btn{width:100%}
-  .price a{grid-template-columns:1fr;gap:3px;padding:16px 18px}
-  .contact dl>div{grid-template-columns:1fr;gap:2px}
-  footer .wrap{grid-template-columns:1fr;gap:24px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px
+    }
+
+    section {
+      padding-block: clamp(60px, 8vw, 100px)
+    }
+
+    .intro {
+      max-width: 620px;
+      margin-bottom: 40px
+    }
+
+    .intro p {
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .mist {
+      background: var(--mist)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 11px 22px;
+      border-radius: var(--r);
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: background .18s, border-color .18s
+    }
+
+    .btn svg {
+      width: 21px;
+      height: 21px;
+      flex: none
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy)
+    }
+
+    .btn-gold:hover {
+      background: #f7c743
+    }
+
+    .btn-line {
+      border-color: #7f93c4;
+      color: #fff
+    }
+
+    .btn-line:hover {
+      border-color: #fff
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #04240f
+    }
+
+    .btn-wa:hover {
+      background: #43e07d
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .btn-navy:hover {
+      background: var(--blue)
+    }
+
+    /* Header */
+    .skip {
+      position: absolute;
+      left: -999px
+    }
+
+    .skip:focus {
+      left: 12px;
+      top: 12px;
+      background: #fff;
+      padding: 10px;
+      z-index: 99
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-height: 80px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: auto
+    }
+
+    .brand img:first-child {
+      height: 50px;
+      width: auto
+    }
+
+    .brand img:last-child {
+      height: 19px;
+      width: auto
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px
+    }
+
+    nav a:not(.btn) {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 10px 0;
+      border-bottom: 2px solid transparent
+    }
+
+    nav a:not(.btn):hover {
+      border-color: var(--gold)
+    }
+
+    .menu {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer
+    }
+
+    .menu svg {
+      width: 24px;
+      margin: auto
+    }
+
+    /* Pembuka */
+    .hero {
+      background: linear-gradient(115deg, var(--navy) 30%, #052259);
+      color: #dbe5fa;
+      overflow: hidden
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(36px, 6vw, 84px);
+      align-items: center
+    }
+
+    .hero h1 {
+      color: #fff
+    }
+
+    .hero p.lead {
+      font-size: 1.12rem;
+      max-width: 34em;
+      margin: 20px 0 30px
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .note {
+      margin-top: 30px;
+      padding-left: 16px;
+      border-left: 3px solid var(--gold);
+      font-size: .9rem;
+      max-width: 42em;
+      color: #c3d0ee
+    }
+
+    .hero {
+      padding-bottom: 0
+    }
+
+    .hero .wrap {
+      align-items: end
+    }
+
+    .hero .wrap>div {
+      position: relative;
+      z-index: 1
+    }
+
+    .hero .wrap>div {
+      align-self: center;
+      padding-bottom: clamp(60px, 8vw, 100px)
+    }
+
+    .founder {
+      position: relative;
+      isolation: isolate;
+      text-align: center
+    }
+
+    .founder::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      left: 50%;
+      top: 40%;
+      width: 150%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, #8fbcf2 0, #5c93d8cc 28%, #2c64b566 58%, transparent)
+    }
+
+    .founder img {
+      width: auto;
+      height: clamp(440px, 45vw, 580px);
+      margin: 0 auto;
+      -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
+      mask-image: linear-gradient(#000 62%, transparent 92%)
+    }
+
+    .founder figcaption {
+      position: relative;
+      margin-top: -58px;
+      padding-bottom: 36px;
+      color: #dbe5fa;
+      font-weight: 600
+    }
+
+    .founder strong {
+      display: block;
+      font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+      line-height: 1.35;
+      color: #fff
+    }
+
+    .founder strong::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      margin: 9px auto 7px;
+      background: var(--gold)
+    }
+
+    /* Jalur */
+    .paths {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 3px solid var(--navy)
+    }
+
+    .paths a {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 28px 28px 26px 0;
+      text-decoration: none
+    }
+
+    .paths a+a {
+      padding-left: 28px;
+      border-left: 1px solid var(--line)
+    }
+
+    .paths p {
+      color: var(--muted)
+    }
+
+    .more {
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--blue);
+      font-weight: 700
+    }
+
+    a:hover>.more,
+    a:hover .more {
+      text-decoration: underline;
+      text-underline-offset: 4px
+    }
+
+    /* Layanan */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      text-decoration: none;
+      transition: border-color .18s
+    }
+
+    .card:hover {
+      border-color: var(--blue)
+    }
+
+    .art {
+      background: var(--navy-2);
+      aspect-ratio: 16/9;
+      overflow: hidden
+    }
+
+    .art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .28s ease
+    }
+
+    .card:hover .art img {
+      transform: scale(1.03)
+    }
+
+    .body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 22px 22px 24px;
+      flex: 1
+    }
+
+    .body p {
+      color: var(--muted);
+      font-size: .97rem
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .tags li {
+      background: var(--mist);
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px
+    }
+
+    /* Keunggulan + langkah */
+    .why {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: clamp(32px, 6vw, 80px)
+    }
+
+    .why dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 36px
+    }
+
+    .why dt {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.08rem;
+      padding-top: 14px;
+      border-top: 3px solid var(--gold)
+    }
+
+    .why dd {
+      margin: 6px 0 0;
+      color: var(--muted)
+    }
+
+    .steps-sec {
+      background: var(--navy);
+      color: #c9d6f3
+    }
+
+    .steps-sec h2,
+    .steps-sec h3 {
+      color: #fff
+    }
+
+    .steps-sec .intro p {
+      color: #c9d6f3
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      counter-reset: s
+    }
+
+    .steps li {
+      counter-increment: s
+    }
+
+    .steps li::before {
+      content: counter(s);
+      display: block;
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #35508f
+    }
+
+    .steps p {
+      margin-top: 8px;
+      font-size: .97rem
+    }
+
+    /* Harga */
+    .price {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      background: #fff
+    }
+
+    .price a {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 16px 22px;
+      text-decoration: none;
+      border-top: 1px solid var(--line)
+    }
+
+    .price li:first-child a {
+      border-top: 0
+    }
+
+    .price a:hover {
+      background: #eaf1fb
+    }
+
+    .price b {
+      color: var(--navy)
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .price em {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--blue);
+      white-space: nowrap
+    }
+
+    .small {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: .9rem;
+      max-width: 70ch
+    }
+
+    /* Testimoni */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px
+    }
+
+    .quotes li {
+      border: 2px dashed #b9c6dd;
+      border-radius: var(--r);
+      padding: 24px
+    }
+
+    .quotes b {
+      display: inline-block;
+      background: #fff2cc;
+      color: #6b4c00;
+      font-size: .82rem;
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px
+    }
+
+    .quotes p {
+      color: var(--muted)
+    }
+
+    /* FAQ */
+    .faq {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: clamp(24px, 6vw, 80px)
+    }
+
+    details {
+      border-top: 1px solid #c5d1e4
+    }
+
+    details:last-child {
+      border-bottom: 1px solid #c5d1e4
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--gold-dark)
+    }
+
+    details[open] summary::after {
+      content: "–"
+    }
+
+    details p {
+      padding: 0 36px 20px 0;
+      color: var(--muted)
+    }
+
+    /* Kontak */
+    .contact {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(32px, 6vw, 80px);
+      align-items: center
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 14px 0 26px;
+      max-width: 32em
+    }
+
+    .contact dl>div {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .contact dt {
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .contact dd {
+      margin: 0;
+      overflow-wrap: anywhere
+    }
+
+    footer {
+      background: var(--mist);
+      border-top: 1px solid var(--line);
+      padding: 44px 0 100px
+    }
+
+    footer .wrap {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 44px;
+      align-items: center
+    }
+
+    footer img {
+      width: 210px
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: .92rem;
+      max-width: 68ch
+    }
+
+    footer p+p {
+      margin-top: 10px
+    }
+
+    .float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 15;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px #04164a40
+    }
+
+    .float svg {
+      width: 32px;
+      height: 32px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 96px;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 40px);
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 14px 20px;
+      border-radius: var(--r);
+      z-index: 30
+    }
+
+    @media(max-width:940px) {
+      .menu {
+        display: block
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 20px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0
+      }
+
+      nav.open {
+        display: flex
+      }
+
+      nav a:not(.btn) {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      nav .btn {
+        margin-top: 16px
+      }
+
+      .hero .wrap,
+      .why,
+      .faq,
+      .contact {
+        grid-template-columns: 1fr
+      }
+
+      .cards,
+      .steps {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .paths,
+      .quotes {
+        grid-template-columns: 1fr
+      }
+
+      .paths a,
+      .paths a+a {
+        padding: 22px 0;
+        border-left: 0
+      }
+
+      .paths a+a {
+        border-top: 1px solid var(--line)
+      }
+    }
+
+    @media(max-width:620px) {
+      .bar {
+        min-height: 70px
+      }
+
+      .brand img:first-child {
+        height: 42px
+      }
+
+      .brand img:last-child {
+        height: 16px
+      }
+
+      .cards,
+      .steps,
+      .why dl {
+        grid-template-columns: 1fr
+      }
+
+      .cta .btn {
+        width: 100%
+      }
+
+      .price a {
+        grid-template-columns: 1fr;
+        gap: 3px;
+        padding: 16px 18px
+      }
+
+      .contact dl>div {
+        grid-template-columns: 1fr;
+        gap: 2px
+      }
+
+      footer .wrap {
+        grid-template-columns: 1fr;
+        gap: 24px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300 1 2.600 1.100 2.800.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z"/></symbol>
-  <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m4 12.500 5.500 5.500L20 7"/></symbol>
-</svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300 1 2.600 1.100 2.800.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z" />
+    </symbol>
+    <symbol id="ok" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+        d="m4 12.500 5.500 5.500L20 7" />
+    </symbol>
+  </svg>
 
-<a class="skip" href="#utama">Lewati ke isi halaman</a>
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#utama" aria-label="Asa Jasa, ke bagian atas"><img src="gambar/logo-simbol.png" width="480" height="360" alt=""><img src="gambar/logo-nama.png" width="640" height="84" alt="Asa Jasa"></a>
-    <button class="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <nav id="nav" aria-label="Menu utama">
-      <a href="#layanan">Layanan</a><a href="#cara-kerja">Cara Kerja</a><a href="#harga">Harga</a><a href="#faq">Tanya Jawab</a><a href="#kontak">Kontak</a>
-      <a class="btn btn-navy" href="#kontak" data-wa="layanan Asa Jasa">Konsultasi Gratis</a>
-    </nav>
-  </div>
-</header>
+  <a class="skip" href="#utama">Lewati ke isi halaman</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#utama" aria-label="Asa Jasa, ke bagian atas"><img src="gambar/logo-simbol.png" width="480"
+          height="360" alt=""><img src="gambar/logo-nama.png" width="640" height="84" alt="Asa Jasa"></a>
+      <button class="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg></button>
+      <nav id="nav" aria-label="Menu utama">
+        <a href="#layanan">Layanan</a><a href="#cara-kerja">Cara Kerja</a><a href="#harga">Harga</a><a href="#faq">Tanya
+          Jawab</a><a href="#kontak">Kontak</a>
+        <a class="btn btn-navy" href="#kontak" data-wa="layanan Asa Jasa">Konsultasi Gratis</a>
+      </nav>
+    </div>
+  </header>
 
-<main id="utama">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Izin usaha, sertifikasi, dan website. Diurus satu tim.</h1>
-      <p class="lead">Asa Jasa membantu Anda mendirikan perusahaan, melengkapi izin, mendaftarkan merek, mengurus sertifikasi, sampai membuat website untuk usaha Anda.</p>
-      <div class="cta">
-        <a class="btn btn-gold" href="#kontak" data-wa="layanan Asa Jasa"><svg aria-hidden="true"><use href="#wa"/></svg>Konsultasi Gratis</a>
-        <a class="btn btn-line" href="#layanan">Lihat Layanan</a>
+  <main id="utama">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Izin usaha, sertifikasi, dan website. Diurus satu tim.</h1>
+          <h1>Izin usaha, sertifikasi, dan website. Diurus Tim Profesional.</h1>
+          <p class="lead">Asa Jasa membantu Anda mendirikan perusahaan, melengkapi izin, mendaftarkan merek, mengurus
+            sertifikasi, sampai membuat website untuk usaha Anda.</p>
+          <div class="cta">
+            <a class="btn btn-gold" href="#kontak" data-wa="layanan Asa Jasa"><svg aria-hidden="true">
+                <use href="#wa" />
+              </svg>Konsultasi Gratis</a>
+            <a class="btn btn-line" href="#layanan">Lihat Layanan</a>
+          </div>
+          <p class="note">Asa Jasa adalah konsultan swasta, bukan instansi pemerintah. Biaya jasa kami terpisah dari
+            biaya resmi negara.</p>
+        </div>
+        <figure class="founder">
+          <img src="gambar/founder.webp" width="982" height="1369" alt="Foto Ade Syariful Allam, Founder Asa Jasa">
+          <figcaption><strong>Ade Syariful Allam, S.Sos., M.E</strong>Founder</figcaption>
+        </figure>
       </div>
-      <p class="note">Asa Jasa adalah konsultan swasta, bukan instansi pemerintah. Biaya jasa kami terpisah dari biaya resmi negara.</p>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="intro">
+          <h2>Mulai dari kondisi usaha Anda</h2>
+          <p>Belum tahu izin apa yang diperlukan? Pilih yang paling mirip, lalu kami bantu petakan langkahnya.</p>
+        </div>
+        <div class="paths">
+          <a href="#kontak" data-wa="usaha baru / UMKM">
+            <h3>UMKM dan usaha baru</h3>
+            <p>Pilih bentuk usaha, urus NIB, daftarkan merek, dan siapkan sertifikasi halal.</p><span class="more">Tanya
+              untuk usaha baru</span>
+          </a>
+          <a href="#kontak" data-wa="kebutuhan perusahaan">
+            <h3>Perusahaan berjalan</h3>
+            <p>Lengkapi izin sektoral, penuhi standar ISO atau SNI, dan perbarui website.</p><span class="more">Tanya
+              untuk perusahaan</span>
+          </a>
+          <a href="#kontak" data-wa="pendirian PT PMA">
+            <h3>Investor asing</h3>
+            <p>Dirikan PT PMA dan urus perizinan usaha sesuai bidang yang dijalankan.</p><span class="more">Tanya soal
+              PT PMA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan" class="mist">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Layanan Asa Jasa</h2>
+          <p>Ambil satu layanan saja, atau gabungkan beberapa sekaligus.</p>
+        </div>
+        <div class="cards">
+          <a class="card" href="#kontak" data-wa="Pendirian Perusahaan">
+            <div class="art"><img src="gambar/layanan-pendirian.jpg" alt="Ilustrasi Pendirian Perusahaan"
+                loading="lazy"></div>
+            <div class="body">
+              <h3>Pendirian Perusahaan</h3>
+              <p>Pendirian PT, PT Perorangan, CV, dan PT PMA, dari pemilihan nama sampai dokumen perusahaan siap
+                dipakai.</p>
+              <ul class="tags">
+                <li>PT</li>
+                <li>CV</li>
+                <li>PT PMA</li>
+              </ul><span class="more">Tanya layanan ini</span>
+            </div>
+          </a>
+          <a class="card" href="#kontak" data-wa="Perizinan Usaha">
+            <div class="art"><img src="gambar/layanan-perizinan.jpg" alt="Ilustrasi Perizinan Usaha" loading="lazy">
+            </div>
+            <div class="body">
+              <h3>Perizinan Usaha</h3>
+              <p>NIB lewat OSS dan izin khusus sesuai bidang, misalnya restoran, kafe, klinik, dan apotek.</p>
+              <ul class="tags">
+                <li>OSS</li>
+                <li>NIB</li>
+                <li>Izin sektoral</li>
+              </ul><span class="more">Tanya layanan ini</span>
+            </div>
+          </a>
+          <a class="card" href="#kontak" data-wa="HAKI & Pendaftaran Merek">
+            <div class="art"><img src="gambar/layanan-haki.jpg" alt="Ilustrasi HAKI dan Pendaftaran Merek"
+                loading="lazy"></div>
+            <div class="body">
+              <h3>HAKI & Pendaftaran Merek</h3>
+              <p>Lindungi nama dan logo usaha Anda. Kami bantu penelusuran awal dan pengajuan ke DJKI.</p>
+              <ul class="tags">
+                <li>Merek</li>
+                <li>Hak cipta</li>
+                <li>Paten</li>
+              </ul><span class="more">Tanya layanan ini</span>
+            </div>
+          </a>
+          <a class="card" href="#kontak" data-wa="Sertifikasi Halal BPJPH">
+            <div class="art"><img src="gambar/layanan-halal.jpg" alt="Ilustrasi Sertifikasi Halal BPJPH" loading="lazy">
+            </div>
+            <div class="body">
+              <h3>Sertifikasi Halal BPJPH</h3>
+              <p>Pendampingan pengajuan sertifikat halal ke BPJPH, dari data bahan dan proses produksi hingga
+                pemeriksaan.</p>
+              <ul class="tags">
+                <li>Halal</li>
+                <li>BPJPH</li>
+                <li>Produk & usaha kuliner</li>
+              </ul><span class="more">Tanya layanan ini</span>
+            </div>
+          </a>
+          <a class="card" href="#kontak" data-wa="Sertifikasi ISO & SNI">
+            <div class="art"><img src="gambar/layanan-iso.jpg" alt="Ilustrasi Sertifikasi ISO dan SNI" loading="lazy">
+            </div>
+            <div class="body">
+              <h3>Sertifikasi ISO & SNI</h3>
+              <p>Persiapan dokumen dan pendampingan audit agar sistem kerja atau produk Anda memenuhi standar.</p>
+              <ul class="tags">
+                <li>ISO</li>
+                <li>SNI</li>
+                <li>Pendampingan audit</li>
+              </ul><span class="more">Tanya layanan ini</span>
+            </div>
+          </a>
+          <a class="card" href="#kontak" data-wa="Web Development">
+            <div class="art"><img src="gambar/layanan-web.jpg" alt="Ilustrasi Web Development" loading="lazy"></div>
+            <div class="body">
+              <h3>Web Development</h3>
+              <p>Pembuatan website profil perusahaan, toko online, dan aplikasi web yang nyaman dibuka di HP.</p>
+              <ul class="tags">
+                <li>Profil perusahaan</li>
+                <li>Toko online</li>
+                <li>Aplikasi web</li>
+              </ul><span class="more">Tanya layanan ini</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap why">
+        <h2>Urusan legal dan digital di satu tempat</h2>
+        <dl>
+          <div>
+            <dt>Satu tim untuk semua</dt>
+            <dd>Izin, sertifikasi, dan website dibahas oleh tim profesional berpengalaman.</dd>
+          </div>
+          <div>
+            <dt>Bahasa yang mudah</dt>
+            <dd>Kami jelaskan syarat dan prosesnya tanpa istilah yang membingungkan.</dd>
+          </div>
+          <div>
+            <dt>Biaya dijelaskan di awal</dt>
+            <dd>Anda menerima rincian biaya jasa dan biaya resmi sebelum mulai.</dd>
+          </div>
+          <div>
+            <dt>Layanan sesuai kebutuhan</dt>
+            <dd>Kami mulai dari kegiatan usaha Anda, lalu menentukan apa yang perlu diurus.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cara-kerja" class="steps-sec">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Empat langkah dari tanya sampai selesai</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Ceritakan kebutuhan</h3>
+            <p>Hubungi kami lewat WhatsApp. Konsultasi awal gratis.</p>
+          </li>
+          <li>
+            <h3>Terima penawaran</h3>
+            <p>Kami kirim daftar syarat, perkiraan waktu, dan rincian biaya.</p>
+          </li>
+          <li>
+            <h3>Kami kerjakan</h3>
+            <p>Dokumen disiapkan dan diajukan, atau website mulai dibuat.</p>
+          </li>
+          <li>
+            <h3>Serah terima</h3>
+            <p>Anda menerima hasilnya beserta penjelasan langkah berikutnya.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="harga">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Harga layanan</h2>
+          <p>Pilih layanan untuk meminta rincian biaya lewat WhatsApp.</p>
+        </div>
+        <ul class="price" id="daftar-harga"></ul>
+        <p class="small">Biaya bergantung pada jenis usaha, lokasi, dan kelengkapan dokumen. Biaya resmi negara dihitung
+          terpisah dari biaya jasa.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="mist">
+      <div class="wrap faq">
+        <h2>Pertanyaan yang sering diajukan</h2>
+        <div>
+          <details open>
+            <summary>Apakah konsultasi dikenakan biaya?</summary>
+            <p>Konsultasi awal gratis. Biaya baru berlaku setelah Anda menyetujui penawaran kami.</p>
+          </details>
+          <details>
+            <summary>Sebaiknya pilih PT, PT Perorangan, atau CV?</summary>
+            <p>Tergantung jumlah pendiri, skala usaha, dan rencana ke depan. PT Perorangan bisa didirikan satu orang
+              untuk usaha mikro dan kecil, sedangkan PT biasa dan CV memerlukan minimal dua orang.</p>
+          </details>
+          <details>
+            <summary>Berapa lama prosesnya?</summary>
+            <p>Setiap layanan berbeda, dan sebagian bergantung pada pemeriksaan instansi atau lembaga terkait. Perkiraan
+              waktunya kami cantumkan di penawaran.</p>
+          </details>
+          <details>
+            <summary>Siapa yang menerbitkan sertifikat halal?</summary>
+            <p>Sertifikat halal diterbitkan oleh BPJPH. Asa Jasa membantu persiapan dan pengajuannya.</p>
+          </details>
+          <details>
+            <summary>Bisakah hanya memesan website?</summary>
+            <p>Bisa. Web Development dapat dipesan terpisah dari layanan perizinan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="wrap contact">
+        <div>
+          <h2>Ceritakan usaha Anda, kami bantu tentukan langkahnya</h2>
+          <p>Cukup sebutkan jenis usaha dan kebutuhan Anda. Tidak harus tahu nama izinnya.</p>
+          <a class="btn btn-wa" href="#kontak" data-wa="layanan Asa Jasa"><svg aria-hidden="true">
+              <use href="#wa" />
+            </svg>Chat WhatsApp</a>
+        </div>
+        <dl>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd data-info="whatsapp"></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd data-info="email"></dd>
+          </div>
+          <div>
+            <dt>Alamat</dt>
+            <dd data-info="alamat"></dd>
+          </div>
+          <div>
+            <dt>Jam buka</dt>
+            <dd data-info="jam"></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img src="gambar/logo-asajasa.png" width="900" height="556"
+        alt="Asa Jasa: Solusi Legal, Sertifikasi & IT Development">
+      <div>
+        <p>Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi
+          pemerintah lainnya.</p>
+        <p>© <span id="tahun">2026</span> Asa Jasa</p>
+      </div>
     </div>
-    <figure class="founder">
-      <img src="gambar/founder.webp" width="982" height="1369" alt="Foto Ade Syariful Allam, Founder Asa Jasa">
-      <figcaption><strong>Ade Syariful Allam, S.Sos., M.E</strong>Founder</figcaption>
-    </figure>
-  </div>
-</section>
+  </footer>
 
-<section>
-  <div class="wrap">
-    <div class="intro"><h2>Mulai dari kondisi usaha Anda</h2><p>Belum tahu izin apa yang diperlukan? Pilih yang paling mirip, lalu kami bantu petakan langkahnya.</p></div>
-    <div class="paths">
-      <a href="#kontak" data-wa="usaha baru / UMKM"><h3>UMKM dan usaha baru</h3><p>Pilih bentuk usaha, urus NIB, daftarkan merek, dan siapkan sertifikasi halal.</p><span class="more">Tanya untuk usaha baru</span></a>
-      <a href="#kontak" data-wa="kebutuhan perusahaan"><h3>Perusahaan berjalan</h3><p>Lengkapi izin sektoral, penuhi standar ISO atau SNI, dan perbarui website.</p><span class="more">Tanya untuk perusahaan</span></a>
-      <a href="#kontak" data-wa="pendirian PT PMA"><h3>Investor asing</h3><p>Dirikan PT PMA dan urus perizinan usaha sesuai bidang yang dijalankan.</p><span class="more">Tanya soal PT PMA</span></a>
-    </div>
-  </div>
-</section>
+  <a class="float" href="#kontak" data-wa="layanan Asa Jasa" aria-label="Chat WhatsApp"><svg aria-hidden="true"
+      viewBox="0 0 24 24">
+      <use href="#wa" />
+    </svg></a>
+  <div class="toast" role="status" hidden></div>
 
-<section id="layanan" class="mist">
-  <div class="wrap">
-    <div class="intro"><h2>Layanan Asa Jasa</h2><p>Ambil satu layanan saja, atau gabungkan beberapa sekaligus.</p></div>
-    <div class="cards">
-      <a class="card" href="#kontak" data-wa="Pendirian Perusahaan">
-        <div class="art"><img src="gambar/layanan-pendirian.jpg" alt="Ilustrasi Pendirian Perusahaan" loading="lazy"></div>
-        <div class="body"><h3>Pendirian Perusahaan</h3><p>Pendirian PT, PT Perorangan, CV, dan PT PMA, dari pemilihan nama sampai dokumen perusahaan siap dipakai.</p><ul class="tags"><li>PT</li><li>CV</li><li>PT PMA</li></ul><span class="more">Tanya layanan ini</span></div>
-      </a>
-      <a class="card" href="#kontak" data-wa="Perizinan Usaha">
-        <div class="art"><img src="gambar/layanan-perizinan.jpg" alt="Ilustrasi Perizinan Usaha" loading="lazy"></div>
-        <div class="body"><h3>Perizinan Usaha</h3><p>NIB lewat OSS dan izin khusus sesuai bidang, misalnya restoran, kafe, klinik, dan apotek.</p><ul class="tags"><li>OSS</li><li>NIB</li><li>Izin sektoral</li></ul><span class="more">Tanya layanan ini</span></div>
-      </a>
-      <a class="card" href="#kontak" data-wa="HAKI & Pendaftaran Merek">
-        <div class="art"><img src="gambar/layanan-haki.jpg" alt="Ilustrasi HAKI dan Pendaftaran Merek" loading="lazy"></div>
-        <div class="body"><h3>HAKI & Pendaftaran Merek</h3><p>Lindungi nama dan logo usaha Anda. Kami bantu penelusuran awal dan pengajuan ke DJKI.</p><ul class="tags"><li>Merek</li><li>Hak cipta</li><li>Paten</li></ul><span class="more">Tanya layanan ini</span></div>
-      </a>
-      <a class="card" href="#kontak" data-wa="Sertifikasi Halal BPJPH">
-        <div class="art"><img src="gambar/layanan-halal.jpg" alt="Ilustrasi Sertifikasi Halal BPJPH" loading="lazy"></div>
-        <div class="body"><h3>Sertifikasi Halal BPJPH</h3><p>Pendampingan pengajuan sertifikat halal ke BPJPH, dari data bahan dan proses produksi hingga pemeriksaan.</p><ul class="tags"><li>Halal</li><li>BPJPH</li><li>Produk & usaha kuliner</li></ul><span class="more">Tanya layanan ini</span></div>
-      </a>
-      <a class="card" href="#kontak" data-wa="Sertifikasi ISO & SNI">
-        <div class="art"><img src="gambar/layanan-iso.jpg" alt="Ilustrasi Sertifikasi ISO dan SNI" loading="lazy"></div>
-        <div class="body"><h3>Sertifikasi ISO & SNI</h3><p>Persiapan dokumen dan pendampingan audit agar sistem kerja atau produk Anda memenuhi standar.</p><ul class="tags"><li>ISO</li><li>SNI</li><li>Pendampingan audit</li></ul><span class="more">Tanya layanan ini</span></div>
-      </a>
-      <a class="card" href="#kontak" data-wa="Web Development">
-        <div class="art"><img src="gambar/layanan-web.jpg" alt="Ilustrasi Web Development" loading="lazy"></div>
-        <div class="body"><h3>Web Development</h3><p>Pembuatan website profil perusahaan, toko online, dan aplikasi web yang nyaman dibuka di HP.</p><ul class="tags"><li>Profil perusahaan</li><li>Toko online</li><li>Aplikasi web</li></ul><span class="more">Tanya layanan ini</span></div>
-      </a>
-    </div>
-  </div>
-</section>
+  <script>
+    /* Daftar harga: [nama, keterangan, harga]. Harga kosong tampil sebagai "Minta penawaran". */
+    const HARGA = [
+      ["Pendirian PT Perorangan", "Untuk usaha mikro dan kecil, satu pendiri", ""],
+      ["Pendirian PT / CV", "Untuk dua pendiri atau lebih", ""],
+      ["Pendirian PT PMA", "Untuk perusahaan dengan modal asing", ""],
+      ["Pendirian Yayasan", "Untuk lembaga sosial, pendidikan, atau keagamaan", ""],
+      ["Pendirian Koperasi", "Untuk badan usaha bersama berbadan hukum", ""],
+      ["NIB & Perizinan OSS", "NIB dan izin sesuai bidang usaha", ""],
+      ["Pendaftaran Merek", "Penelusuran awal dan pengajuan ke DJKI", ""],
+      ["Sertifikasi Halal BPJPH", "Persiapan dan pendampingan pengajuan", ""],
+      ["Sertifikasi ISO & SNI", "Persiapan dokumen dan pendampingan audit", ""],
+      ["Web Development", "Profil perusahaan, toko online, aplikasi web", ""]
+    ];
+    const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
-<section>
-  <div class="wrap why">
-    <h2>Urusan legal dan digital di satu tempat</h2>
-    <dl>
-      <div><dt>Satu tim untuk semua</dt><dd>Izin, sertifikasi, dan website dibahas oleh tim profesional berpengalaman.</dd></div>
-      <div><dt>Bahasa yang mudah</dt><dd>Kami jelaskan syarat dan prosesnya tanpa istilah yang membingungkan.</dd></div>
-      <div><dt>Biaya dijelaskan di awal</dt><dd>Anda menerima rincian biaya jasa dan biaya resmi sebelum mulai.</dd></div>
-      <div><dt>Layanan sesuai kebutuhan</dt><dd>Kami mulai dari kegiatan usaha Anda, lalu menentukan apa yang perlu diurus.</dd></div>
-    </dl>
-  </div>
-</section>
+    HARGA.forEach(([nama, ket, harga]) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#kontak"; a.dataset.wa = nama;
+      [["b", nama], ["span", ket], ["em", harga || "Minta penawaran"]].forEach(([t, isi]) => {
+        const e = document.createElement(t); e.textContent = isi; a.append(e);
+      });
+      li.append(a); $("#daftar-harga").append(li);
+    });
 
-<section id="cara-kerja" class="steps-sec">
-  <div class="wrap">
-    <div class="intro"><h2>Empat langkah dari tanya sampai selesai</h2></div>
-    <ol class="steps">
-      <li><h3>Ceritakan kebutuhan</h3><p>Hubungi kami lewat WhatsApp. Konsultasi awal gratis.</p></li>
-      <li><h3>Terima penawaran</h3><p>Kami kirim daftar syarat, perkiraan waktu, dan rincian biaya.</p></li>
-      <li><h3>Kami kerjakan</h3><p>Dokumen disiapkan dan diajukan, atau website mulai dibuat.</p></li>
-      <li><h3>Serah terima</h3><p>Anda menerima hasilnya beserta penjelasan langkah berikutnya.</p></li>
-    </ol>
-  </div>
-</section>
+    $$("[data-info]").forEach(e => {
+      const k = e.dataset.info, v = USAHA[k];
+      if (v) e.textContent = k === "whatsapp" ? "0" + v.slice(2, 5) + "-" + v.slice(5, 9) + "-" + v.slice(9) : v;
+      else e.parentElement.remove(); // data kosong tidak ditampilkan
+    });
 
-<section id="harga">
-  <div class="wrap">
-    <div class="intro"><h2>Harga layanan</h2><p>Pilih layanan untuk meminta rincian biaya lewat WhatsApp.</p></div>
-    <ul class="price" id="daftar-harga"></ul>
-    <p class="small">Biaya bergantung pada jenis usaha, lokasi, dan kelengkapan dokumen. Biaya resmi negara dihitung terpisah dari biaya jasa.</p>
-  </div>
-</section>
+    let timer;
+    $$("[data-wa]").forEach(a => {
+      if (USAHA.whatsapp) {
+        a.href = "https://wa.me/" + USAHA.whatsapp + "?text=" + encodeURIComponent("Halo Asa Jasa, saya ingin konsultasi tentang " + a.dataset.wa + ".");
+        a.target = "_blank"; a.rel = "noopener";
+      } else a.addEventListener("click", ev => {
+        ev.preventDefault();
+        const t = $(".toast"); t.textContent = "Nomor WhatsApp belum diisi. Tombol ini aktif setelah nomornya ditambahkan.";
+        t.hidden = false; clearTimeout(timer); timer = setTimeout(() => t.hidden = true, 4000);
+      });
+    });
 
-<section id="faq" class="mist">
-  <div class="wrap faq">
-    <h2>Pertanyaan yang sering diajukan</h2>
-    <div>
-      <details open><summary>Apakah konsultasi dikenakan biaya?</summary><p>Konsultasi awal gratis. Biaya baru berlaku setelah Anda menyetujui penawaran kami.</p></details>
-      <details><summary>Sebaiknya pilih PT, PT Perorangan, atau CV?</summary><p>Tergantung jumlah pendiri, skala usaha, dan rencana ke depan. PT Perorangan bisa didirikan satu orang untuk usaha mikro dan kecil, sedangkan PT biasa dan CV memerlukan minimal dua orang.</p></details>
-      <details><summary>Berapa lama prosesnya?</summary><p>Setiap layanan berbeda, dan sebagian bergantung pada pemeriksaan instansi atau lembaga terkait. Perkiraan waktunya kami cantumkan di penawaran.</p></details>
-      <details><summary>Siapa yang menerbitkan sertifikat halal?</summary><p>Sertifikat halal diterbitkan oleh BPJPH. Asa Jasa membantu persiapan dan pengajuannya.</p></details>
-      <details><summary>Bisakah hanya memesan website?</summary><p>Bisa. Web Development dapat dipesan terpisah dari layanan perizinan.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="kontak">
-  <div class="wrap contact">
-    <div>
-      <h2>Ceritakan usaha Anda, kami bantu tentukan langkahnya</h2>
-      <p>Cukup sebutkan jenis usaha dan kebutuhan Anda. Tidak harus tahu nama izinnya.</p>
-      <a class="btn btn-wa" href="#kontak" data-wa="layanan Asa Jasa"><svg aria-hidden="true"><use href="#wa"/></svg>Chat WhatsApp</a>
-    </div>
-    <dl>
-      <div><dt>WhatsApp</dt><dd data-info="whatsapp"></dd></div>
-      <div><dt>Email</dt><dd data-info="email"></dd></div>
-      <div><dt>Alamat</dt><dd data-info="alamat"></dd></div>
-      <div><dt>Jam buka</dt><dd data-info="jam"></dd></div>
-    </dl>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <img src="gambar/logo-asajasa.png" width="900" height="556" alt="Asa Jasa: Solusi Legal, Sertifikasi & IT Development">
-    <div><p>Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi pemerintah lainnya.</p><p>© <span id="tahun">2026</span> Asa Jasa</p></div>
-  </div>
-</footer>
-
-<a class="float" href="#kontak" data-wa="layanan Asa Jasa" aria-label="Chat WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg></a>
-<div class="toast" role="status" hidden></div>
-
-<script>
-/* Daftar harga: [nama, keterangan, harga]. Harga kosong tampil sebagai "Minta penawaran". */
-const HARGA = [
-  ["Pendirian PT Perorangan","Untuk usaha mikro dan kecil, satu pendiri",""],
-  ["Pendirian PT / CV","Untuk dua pendiri atau lebih",""],
-  ["Pendirian PT PMA","Untuk perusahaan dengan modal asing",""],
-  ["Pendirian Yayasan","Untuk lembaga sosial, pendidikan, atau keagamaan",""],
-  ["Pendirian Koperasi","Untuk badan usaha bersama berbadan hukum",""],
-  ["NIB & Perizinan OSS","NIB dan izin sesuai bidang usaha",""],
-  ["Pendaftaran Merek","Penelusuran awal dan pengajuan ke DJKI",""],
-  ["Sertifikasi Halal BPJPH","Persiapan dan pendampingan pengajuan",""],
-  ["Sertifikasi ISO & SNI","Persiapan dokumen dan pendampingan audit",""],
-  ["Web Development","Profil perusahaan, toko online, aplikasi web",""]
-];
-const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-
-HARGA.forEach(([nama, ket, harga]) => {
-  const li = document.createElement("li"), a = document.createElement("a");
-  a.href = "#kontak"; a.dataset.wa = nama;
-  [["b", nama], ["span", ket], ["em", harga || "Minta penawaran"]].forEach(([t, isi]) => {
-    const e = document.createElement(t); e.textContent = isi; a.append(e);
-  });
-  li.append(a); $("#daftar-harga").append(li);
-});
-
-$$("[data-info]").forEach(e => {
-  const k = e.dataset.info, v = USAHA[k];
-  if (v) e.textContent = k === "whatsapp" ? "0" + v.slice(2, 5) + "-" + v.slice(5, 9) + "-" + v.slice(9) : v;
-  else e.parentElement.remove(); // data kosong tidak ditampilkan
-});
-
-let timer;
-$$("[data-wa]").forEach(a => {
-  if (USAHA.whatsapp) {
-    a.href = "https://wa.me/" + USAHA.whatsapp + "?text=" + encodeURIComponent("Halo Asa Jasa, saya ingin konsultasi tentang " + a.dataset.wa + ".");
-    a.target = "_blank"; a.rel = "noopener";
-  } else a.addEventListener("click", ev => {
-    ev.preventDefault();
-    const t = $(".toast"); t.textContent = "Nomor WhatsApp belum diisi. Tombol ini aktif setelah nomornya ditambahkan.";
-    t.hidden = false; clearTimeout(timer); timer = setTimeout(() => t.hidden = true, 4000);
-  });
-});
-
-const nav = $("#nav"), menu = $(".menu");
-const setMenu = buka => { nav.classList.toggle("open", buka); menu.setAttribute("aria-expanded", buka); menu.setAttribute("aria-label", buka ? "Tutup menu" : "Buka menu"); };
-menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-$("#tahun").textContent = new Date().getFullYear();
-</script>
+    const nav = $("#nav"), menu = $(".menu");
+    const setMenu = buka => { nav.classList.toggle("open", buka); menu.setAttribute("aria-expanded", buka); menu.setAttribute("aria-label", buka ? "Tutup menu" : "Buka menu"); };
+    menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+    $("#tahun").textContent = new Date().getFullYear();
+  </script>
 </body>
+
 </html>
