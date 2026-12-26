@@ -496,6 +496,58 @@
       background: var(--navy-2)
     }
 
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap
+    }
+
+    .main-tab {
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: var(--r);
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .16s, border-color .16s, color .16s
+    }
+
+    .main-tab:hover {
+      border-color: var(--blue);
+      color: var(--blue)
+    }
+
+    .main-tab[aria-selected="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white)
+    }
+
+    .mitra-thumb {
+      width: 88px;
+      height: 62px;
+      border-radius: 4px;
+      object-fit: contain;
+      padding: 6px;
+      background: var(--white);
+      border: 1px solid var(--line)
+    }
+
+    .mitra-preview {
+      margin-top: 8px;
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      padding: 12px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--white)
+    }
+
     .check-row {
       display: flex;
       align-items: center;
@@ -597,31 +649,37 @@
   <main class="wrap" id="admin-view" hidden>
     <div class="notice">
       <div>
-        <strong>Sinkronisasi Otomatis:</strong> Perubahan artikel &amp; foto langsung muncul di halaman utama pada browser ini. Untuk menerbitkan ke semua pengunjung di server <code>asajasa.my.id</code>, klik <strong>Unduh articles-data.js</strong> lalu unggah ke folder utama website.
+        <strong>Sinkronisasi Otomatis:</strong> Perubahan artikel, foto, &amp; logo mitra langsung muncul di halaman utama pada browser ini. Untuk menerbitkan ke semua pengunjung di server <code>asajasa.my.id</code>, klik <strong>Unduh articles-data.js</strong> lalu unggah ke folder utama website.
       </div>
       <button type="button" class="btn btn-outline btn-sm" id="btn-reset">Reset Default</button>
     </div>
 
-    <div class="stats">
-      <div class="stat"><span>Total Artikel</span><b id="stat-total">0</b></div>
-      <div class="stat"><span>Tayang di Website</span><b id="stat-pub">0</b></div>
-      <div class="stat"><span>Draft (Disembunyikan)</span><b id="stat-draft">0</b></div>
+    <div class="main-tabs" role="tablist" aria-label="Menu Admin">
+      <button type="button" class="main-tab" data-section="artikel" aria-selected="true">Kelola Artikel</button>
+      <button type="button" class="main-tab" data-section="mitra" aria-selected="false">Logo Slider Mitra Kami</button>
     </div>
 
-    <div class="grid">
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Daftar Artikel</h2>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-new">+ Artikel Baru</button>
-        </div>
-        <input type="text" class="search-box" id="search-art" placeholder="Cari judul atau kategori artikel...">
-        <div class="art-list" id="admin-art-list"></div>
-      </section>
+    <div id="section-artikel">
+      <div class="stats">
+        <div class="stat"><span>Total Artikel</span><b id="stat-total">0</b></div>
+        <div class="stat"><span>Tayang di Website</span><b id="stat-pub">0</b></div>
+        <div class="stat"><span>Draft (Disembunyikan)</span><b id="stat-draft">0</b></div>
+      </div>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h2 id="form-title">Tambah Artikel Baru</h2>
-        </div>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Daftar Artikel</h2>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-new">+ Artikel Baru</button>
+          </div>
+          <input type="text" class="search-box" id="search-art" placeholder="Cari judul atau kategori artikel...">
+          <div class="art-list" id="admin-art-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="form-title">Tambah Artikel Baru</h2>
+          </div>
 
         <form id="art-form">
           <input type="hidden" id="f-id">
@@ -707,6 +765,55 @@
           </div>
         </form>
       </section>
+      </div>
+    </div>
+
+    <div id="section-mitra" hidden>
+      <div class="stats">
+        <div class="stat"><span>Total Logo Mitra</span><b id="stat-mitra-total">0</b></div>
+        <div class="stat"><span>Tayang di Slider</span><b id="stat-mitra-pub">0</b></div>
+        <div class="stat"><span>Disembunyikan</span><b id="stat-mitra-draft">0</b></div>
+      </div>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Daftar Logo Mitra</h2>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-mitra-new">+ Logo Mitra Baru</button>
+          </div>
+          <input type="text" class="search-box" id="search-mitra" placeholder="Cari nama mitra...">
+          <div class="art-list" id="admin-mitra-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="mitra-form-title">Tambah Logo Mitra</h2>
+          </div>
+
+          <form id="mitra-form">
+            <input type="hidden" id="m-id">
+            <div class="field">
+              <label for="m-name">Nama Mitra / Perusahaan *</label>
+              <input type="text" id="m-name" required placeholder="Contoh: PT. Maju Bersama">
+            </div>
+            <div class="field">
+              <label for="m-image">Logo Mitra (URL / Path / Upload Gambar) *</label>
+              <input type="text" id="m-image" required placeholder="gambar/mitra/nama-logo.png">
+              <input type="file" id="m-upload" accept="image/*" style="margin-top:8px;font-size:.84rem">
+              <small>Disarankan format PNG/JPG dengan latar putih atau transparan.</small>
+              <img class="mitra-preview" id="m-preview" src="../gambar/mitra/hidayatullah.jpg" alt="Preview logo mitra">
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="m-published" checked>
+              Tampilkan di slider Mitra Kami
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-navy" id="m-btn-submit">Simpan Logo Mitra</button>
+              <button type="button" class="btn btn-outline" id="m-btn-cancel" hidden>Batal Edit</button>
+            </div>
+          </form>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -749,6 +856,8 @@
         sessionStorage.setItem(AUTH_KEY, "1");
         loadArticles();
         resetForm();
+        loadMitra();
+        resetMitraForm();
       } else {
         sessionStorage.removeItem(AUTH_KEY);
       }
@@ -1037,7 +1146,7 @@
     });
 
     $("#btn-export").addEventListener("click", () => {
-      const jsContent = window.AsaArtikelStore.exportJs(articles);
+      const jsContent = window.AsaArtikelStore.exportJs(articles, mitraList);
       const blob = new Blob([jsContent], { type: "application/javascript;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1049,10 +1158,231 @@
     });
 
     $("#btn-reset").addEventListener("click", () => {
-      if (!confirm("Kembalikan semua artikel ke data awal (default)? Perubahan yang belum diekspor akan hilang.")) return;
+      if (!confirm("Kembalikan semua artikel & logo mitra ke data awal (default)? Perubahan yang belum diekspor akan hilang.")) return;
       articles = window.AsaArtikelStore.reset();
+      mitraList = window.AsaMitraStore.reset();
       resetForm();
-      showToast("Artikel dikembalikan ke default.");
+      resetMitraForm();
+      showToast("Artikel & logo mitra dikembalikan ke default.");
+    });
+
+    /* ===== KELOLA LOGO MITRA ===== */
+    let mitraList = [];
+    let editingMitraId = null;
+
+    $$(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sec = btn.dataset.section;
+        $$(".main-tab").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        $("#section-artikel").hidden = sec !== "artikel";
+        $("#section-mitra").hidden = sec !== "mitra";
+      });
+    });
+
+    function loadMitra() {
+      mitraList = window.AsaMitraStore.getAll();
+      renderMitraList();
+    }
+
+    function persistMitra(msg) {
+      window.AsaMitraStore.saveAll(mitraList);
+      renderMitraList();
+      if (msg) showToast(msg);
+    }
+
+    function renderMitraList() {
+      const q = $("#search-mitra").value.trim().toLowerCase();
+      const listEl = $("#admin-mitra-list");
+      listEl.innerHTML = "";
+
+      const pubCount = mitraList.filter(m => m.published !== false).length;
+      $("#stat-mitra-total").textContent = mitraList.length;
+      $("#stat-mitra-pub").textContent = pubCount;
+      $("#stat-mitra-draft").textContent = mitraList.length - pubCount;
+
+      const filtered = mitraList.filter(m => !q || (m.name || "").toLowerCase().includes(q));
+      if (!filtered.length) {
+        const p = document.createElement("p");
+        p.style.color = "var(--muted)";
+        p.style.padding = "16px 0";
+        p.textContent = "Tidak ada logo mitra yang cocok.";
+        listEl.append(p);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const realIdx = mitraList.findIndex(x => x.id === item.id);
+        const isPub = item.published !== false;
+
+        const row = document.createElement("div");
+        row.className = "art-item" + (editingMitraId === item.id ? " active" : "");
+
+        const img = document.createElement("img");
+        img.className = "mitra-thumb";
+        img.src = resolvePreviewSrc(item.image);
+        img.alt = item.name || "";
+
+        const content = document.createElement("div");
+        const top = document.createElement("div");
+        top.className = "art-item-top";
+        const h3 = document.createElement("h3");
+        h3.textContent = item.name || "(Tanpa nama)";
+        const badge = document.createElement("span");
+        badge.className = "badge " + (isPub ? "badge-ok" : "badge-draft");
+        badge.textContent = isPub ? "Tayang" : "Draft";
+        top.append(h3, badge);
+
+        const actions = document.createElement("div");
+        actions.className = "art-item-actions";
+        actions.style.marginTop = "10px";
+
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "btn btn-outline btn-sm";
+        btnEdit.textContent = "Edit";
+        btnEdit.addEventListener("click", () => startEditMitra(item.id));
+
+        const btnToggle = document.createElement("button");
+        btnToggle.type = "button";
+        btnToggle.className = "btn btn-outline btn-sm";
+        btnToggle.textContent = isPub ? "Sembunyikan" : "Tayangkan";
+        btnToggle.addEventListener("click", () => {
+          mitraList[realIdx].published = !isPub;
+          persistMitra(isPub ? "Logo mitra disembunyikan." : "Logo mitra ditayangkan.");
+        });
+
+        const btnUp = document.createElement("button");
+        btnUp.type = "button";
+        btnUp.className = "btn btn-outline btn-sm";
+        btnUp.textContent = "↑";
+        btnUp.disabled = realIdx === 0;
+        btnUp.addEventListener("click", () => moveMitra(realIdx, -1));
+
+        const btnDown = document.createElement("button");
+        btnDown.type = "button";
+        btnDown.className = "btn btn-outline btn-sm";
+        btnDown.textContent = "↓";
+        btnDown.disabled = realIdx === mitraList.length - 1;
+        btnDown.addEventListener("click", () => moveMitra(realIdx, 1));
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn btn-danger btn-sm";
+        btnDel.textContent = "Hapus";
+        btnDel.addEventListener("click", () => deleteMitra(item.id));
+
+        actions.append(btnEdit, btnToggle, btnUp, btnDown, btnDel);
+        content.append(top, actions);
+        row.append(img, content);
+        listEl.append(row);
+      });
+    }
+
+    function moveMitra(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= mitraList.length) return;
+      const temp = mitraList[idx];
+      mitraList[idx] = mitraList[target];
+      mitraList[target] = temp;
+      persistMitra("Urutan logo mitra diperbarui.");
+    }
+
+    function deleteMitra(id) {
+      const item = mitraList.find(m => m.id === id);
+      if (!item) return;
+      if (!confirm('Hapus logo mitra "' + (item.name || "") + '"?')) return;
+      mitraList = mitraList.filter(m => m.id !== id);
+      if (editingMitraId === id) resetMitraForm();
+      persistMitra("Logo mitra dihapus.");
+    }
+
+    function startEditMitra(id) {
+      const item = mitraList.find(m => m.id === id);
+      if (!item) return;
+      editingMitraId = id;
+      $("#m-id").value = item.id;
+      $("#m-name").value = item.name || "";
+      $("#m-image").value = item.image || "";
+      $("#m-preview").src = resolvePreviewSrc(item.image);
+      $("#m-published").checked = item.published !== false;
+      $("#mitra-form-title").textContent = "Edit Logo Mitra";
+      $("#m-btn-submit").textContent = "Simpan Perubahan";
+      $("#m-btn-cancel").hidden = false;
+      renderMitraList();
+      $("#m-name").focus();
+    }
+
+    function resetMitraForm() {
+      editingMitraId = null;
+      $("#mitra-form").reset();
+      $("#m-id").value = "";
+      $("#m-image").value = "";
+      $("#m-preview").src = "../gambar/mitra/hidayatullah.jpg";
+      $("#m-published").checked = true;
+      $("#mitra-form-title").textContent = "Tambah Logo Mitra";
+      $("#m-btn-submit").textContent = "Simpan Logo Mitra";
+      $("#m-btn-cancel").hidden = true;
+      renderMitraList();
+    }
+
+    $("#btn-mitra-new").addEventListener("click", () => {
+      resetMitraForm();
+      $("#m-name").focus();
+    });
+    $("#m-btn-cancel").addEventListener("click", resetMitraForm);
+    $("#search-mitra").addEventListener("input", renderMitraList);
+
+    $("#m-image").addEventListener("input", () => {
+      $("#m-preview").src = resolvePreviewSrc($("#m-image").value.trim());
+    });
+
+    $("#m-upload").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 360;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/png");
+          $("#m-image").value = dataUrl;
+          $("#m-preview").src = dataUrl;
+          showToast("Logo mitra berhasil dimuat.");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("#mitra-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("#m-name").value.trim();
+      const image = $("#m-image").value.trim();
+      if (!name || !image) {
+        alert("Nama mitra dan file/URL logo wajib diisi.");
+        return;
+      }
+      const payload = {
+        id: editingMitraId || "mitra-" + Date.now(),
+        name,
+        image,
+        published: $("#m-published").checked
+      };
+      if (editingMitraId) {
+        const idx = mitraList.findIndex(m => m.id === editingMitraId);
+        if (idx !== -1) mitraList[idx] = payload;
+        persistMitra("Logo mitra berhasil diperbarui.");
+      } else {
+        mitraList.push(payload);
+        persistMitra("Logo mitra baru berhasil ditambahkan.");
+      }
+      resetMitraForm();
     });
 
     if (sessionStorage.getItem(AUTH_KEY) === "1") {

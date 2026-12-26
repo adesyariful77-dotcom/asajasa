@@ -1950,35 +1950,25 @@
     };
 
     const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-    const MITRA = [
-      ["gambar/mitra/hidayatullah.jpg", "Hidayatullah"],
-      ["gambar/mitra/jayakarta-halal-center.png", "Jayakarta Halal Center"],
-      ["gambar/mitra/noor-al-sidra.png", "Noor Al Sidra"],
-      ["gambar/mitra/abu-muslim-partners.jpg", "Abu Muslim & Partners"],
-      ["gambar/mitra/pondok-tahfidz-jayakarta.png", "Pondok Tahfidz Global Hidayatullah Jayakarta"],
-      ["gambar/mitra/mulia-mandiri.jpg", "PT. Mulia Mandiri Nusantara Raya"],
-      ["gambar/mitra/berkat-unggulutama.jpg", "PT. Berkat Unggulutama Indonesia"],
-      ["gambar/mitra/bgn-sppg.jpg", "Badan Gizi Nasional SPPG"],
-      ["gambar/mitra/diza-foods.png", "Diza Foods"],
-      ["gambar/mitra/nusa-sari-pangan.png", "Nusa Sari Pangan"],
-      ["gambar/mitra/pakocha.png", "Pakocha"],
-      ["gambar/mitra/mie-ayam-bang-ade.png", "Mie Ayam Chili Oil Bang Ade"],
-      ["gambar/mitra/bakmi-hejo.png", "Bakmi Hejo"],
-      ["gambar/mitra/seoul-tteoki.jpg", "Seoul Tteoki"],
-      ["gambar/mitra/kebuli-bin-jafar.png", "Kebuli Bin Jafar"]
-    ];
-    const mitraTrack = $("#daftar-mitra");
-    [...MITRA, ...MITRA].forEach(([src, alt], idx) => {
-      const li = document.createElement("li");
-      li.className = "mitra-item";
-      if (idx >= MITRA.length) li.setAttribute("aria-hidden", "true");
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = idx >= MITRA.length ? "" : alt;
-      img.loading = "lazy";
-      li.append(img);
-      mitraTrack.append(li);
-    });
+    function renderMitra() {
+      const mitraTrack = $("#daftar-mitra");
+      if (!mitraTrack || !window.AsaMitraStore) return;
+      const list = window.AsaMitraStore.getPublished();
+      mitraTrack.innerHTML = "";
+      if (!list.length) return;
+      [...list, ...list].forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "mitra-item";
+        if (idx >= list.length) li.setAttribute("aria-hidden", "true");
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = idx >= list.length ? "" : (item.name || "Mitra Asa Jasa");
+        img.loading = "lazy";
+        li.append(img);
+        mitraTrack.append(li);
+      });
+    }
+    renderMitra();
     const nav = $("#nav"), menu = $(".menu");
     let currentLang = "id";
     let timer;
@@ -2315,6 +2305,9 @@
     window.addEventListener("storage", e => {
       if (e.key === window.AsaArtikelStore.STORAGE_KEY) {
         renderArticles(currentLang);
+      }
+      if (e.key === window.AsaMitraStore.STORAGE_KEY) {
+        renderMitra();
       }
     });
 

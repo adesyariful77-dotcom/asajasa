@@ -121,22 +121,38 @@ Unlike social media accounts subject to platform algorithms, your website and do
   }
 ];
 
-window.AsaArtikelStore = (function () {
-  const STORAGE_KEY = "asajasa_articles_v1";
+const DEFAULT_MITRA = [
+  { id: "mitra-1", name: "Hidayatullah", image: "gambar/mitra/hidayatullah.jpg", published: true },
+  { id: "mitra-2", name: "Jayakarta Halal Center", image: "gambar/mitra/jayakarta-halal-center.png", published: true },
+  { id: "mitra-3", name: "Noor Al Sidra", image: "gambar/mitra/noor-al-sidra.png", published: true },
+  { id: "mitra-4", name: "Abu Muslim & Partners", image: "gambar/mitra/abu-muslim-partners.jpg", published: true },
+  { id: "mitra-5", name: "Pondok Tahfidz Global Hidayatullah Jayakarta", image: "gambar/mitra/pondok-tahfidz-jayakarta.png", published: true },
+  { id: "mitra-6", name: "PT. Mulia Mandiri Nusantara Raya", image: "gambar/mitra/mulia-mandiri.jpg", published: true },
+  { id: "mitra-7", name: "PT. Berkat Unggulutama Indonesia", image: "gambar/mitra/berkat-unggulutama.jpg", published: true },
+  { id: "mitra-8", name: "Badan Gizi Nasional SPPG", image: "gambar/mitra/bgn-sppg.jpg", published: true },
+  { id: "mitra-9", name: "Diza Foods", image: "gambar/mitra/diza-foods.png", published: true },
+  { id: "mitra-10", name: "Nusa Sari Pangan", image: "gambar/mitra/nusa-sari-pangan.png", published: true },
+  { id: "mitra-11", name: "Pakocha", image: "gambar/mitra/pakocha.png", published: true },
+  { id: "mitra-12", name: "Mie Ayam Chili Oil Bang Ade", image: "gambar/mitra/mie-ayam-bang-ade.png", published: true },
+  { id: "mitra-13", name: "Bakmi Hejo", image: "gambar/mitra/bakmi-hejo.png", published: true },
+  { id: "mitra-14", name: "Seoul Tteoki", image: "gambar/mitra/seoul-tteoki.jpg", published: true },
+  { id: "mitra-15", name: "Kebuli Bin Jafar", image: "gambar/mitra/kebuli-bin-jafar.png", published: true }
+];
 
+function createStore(storageKey, getDefaults) {
   function clone(data) {
     return JSON.parse(JSON.stringify(data));
   }
 
   function getAll() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return parsed;
       }
     } catch (e) {}
-    return clone(DEFAULT_ARTICLES);
+    return clone(getDefaults());
   }
 
   function getPublished() {
@@ -144,28 +160,33 @@ window.AsaArtikelStore = (function () {
   }
 
   function saveAll(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    localStorage.setItem(storageKey, JSON.stringify(list));
   }
 
   function reset() {
-    localStorage.removeItem(STORAGE_KEY);
-    return clone(DEFAULT_ARTICLES);
+    localStorage.removeItem(storageKey);
+    return clone(getDefaults());
   }
 
-  function exportJs(list) {
-    const clean = JSON.stringify(list, null, 2);
-    return (
-      "/* ===== DATA ARTIKEL ASA JASA =====\n" +
-      " * File ini menyimpan artikel default dan helper penyimpanan (localStorage).\n" +
-      " * Dihasilkan dari halaman Admin Artikel Asa Jasa.\n" +
-      " */\n" +
-      "const DEFAULT_ARTICLES = " + clean + ";\n\n" +
-      "window.AsaArtikelStore = (" + window.AsaArtikelStoreInit.toString() + ")();\n"
-    );
-  }
+  return { STORAGE_KEY: storageKey, getAll, getPublished, saveAll, reset };
+}
 
-  return { STORAGE_KEY, getAll, getPublished, saveAll, reset, exportJs };
-});
+window.AsaArtikelStore = createStore("asajasa_articles_v1", () => DEFAULT_ARTICLES);
+window.AsaMitraStore = createStore("asajasa_mitra_v1", () => DEFAULT_MITRA);
 
-window.AsaArtikelStoreInit = window.AsaArtikelStore;
-window.AsaArtikelStore = window.AsaArtikelStoreInit();
+window.AsaArtikelStore.exportJs = function (articlesList, mitraList) {
+  const cleanArticles = JSON.stringify(articlesList || window.AsaArtikelStore.getAll(), null, 2);
+  const cleanMitra = JSON.stringify(mitraList || window.AsaMitraStore.getAll(), null, 2);
+  return (
+    "/* ===== DATA ARTIKEL & MITRA ASA JASA =====\n" +
+    " * File ini menyimpan artikel dan logo mitra default serta helper penyimpanan (localStorage).\n" +
+    " * Dihasilkan dari halaman Admin Asa Jasa.\n" +
+    " */\n" +
+    "const DEFAULT_ARTICLES = " + cleanArticles + ";\n\n" +
+    "const DEFAULT_MITRA = " + cleanMitra + ";\n\n" +
+    createStore.toString() + "\n\n" +
+    'window.AsaArtikelStore = createStore("asajasa_articles_v1", () => DEFAULT_ARTICLES);\n' +
+    'window.AsaMitraStore = createStore("asajasa_mitra_v1", () => DEFAULT_MITRA);\n' +
+    "window.AsaArtikelStore.exportJs = " + window.AsaArtikelStore.exportJs.toString() + ";\n"
+  );
+};
