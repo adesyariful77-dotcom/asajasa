@@ -970,6 +970,331 @@
       }
     }
 
+    /* Artikel Carousel */
+    .art-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px
+    }
+
+    .art-head .intro {
+      margin-bottom: 0
+    }
+
+    .art-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none
+    }
+
+    .art-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: background .18s, border-color .18s, color .18s
+    }
+
+    .art-btn:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white)
+    }
+
+    .art-btn svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .art-viewport {
+      overflow: hidden;
+      width: 100%;
+      position: relative
+    }
+
+    .art-track {
+      display: flex;
+      gap: 22px;
+      transition: transform .5s cubic-bezier(.22, .61, .36, 1);
+      will-change: transform
+    }
+
+    .art-slide {
+      flex: 0 0 calc((100% - 44px) / 3);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color .18s, box-shadow .18s
+    }
+
+    .art-slide:hover {
+      border-color: var(--blue);
+      box-shadow: 0 12px 28px rgba(4, 22, 74, .07)
+    }
+
+    .art-thumb {
+      aspect-ratio: 16/9;
+      background: var(--navy-2);
+      overflow: hidden;
+      position: relative
+    }
+
+    .art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease
+    }
+
+    .art-slide:hover .art-thumb img {
+      transform: scale(1.04)
+    }
+
+    .art-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(4, 22, 74, .88);
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: .02em
+    }
+
+    .art-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 22px 22px;
+      flex: 1
+    }
+
+    .art-meta {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .art-body h3 {
+      font-size: 1.08rem;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .art-body p {
+      color: var(--muted);
+      font-size: .94rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .art-read {
+      margin-top: auto;
+      padding-top: 6px;
+      background: none;
+      border: 0;
+      padding-inline: 0;
+      color: var(--blue);
+      font: inherit;
+      font-size: .93rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left
+    }
+
+    .art-read:hover {
+      color: var(--navy);
+      text-decoration: underline
+    }
+
+    .art-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px
+    }
+
+    .art-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      border: 0;
+      background: var(--line);
+      cursor: pointer;
+      padding: 0;
+      transition: width .24s, background .24s
+    }
+
+    .art-dot[aria-selected="true"] {
+      width: 28px;
+      background: var(--navy)
+    }
+
+    .art-empty {
+      padding: 36px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: var(--r);
+      color: var(--muted)
+    }
+
+    /* Modal Artikel */
+    .art-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 22, 74, .62);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      backdrop-filter: blur(3px)
+    }
+
+    .art-modal[hidden] {
+      display: none
+    }
+
+    .art-dialog {
+      background: var(--white);
+      border-radius: var(--r);
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(4, 22, 74, .28);
+      position: relative
+    }
+
+    .art-dialog-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      max-height: 320px;
+      object-fit: cover;
+      background: var(--navy-2)
+    }
+
+    .art-dialog-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px -48px 0;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .94);
+      color: var(--navy);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center
+    }
+
+    .art-dialog-close:hover {
+      background: var(--navy);
+      color: var(--white)
+    }
+
+    .art-dialog-body {
+      padding: 28px 32px 32px
+    }
+
+    .art-dialog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: .88rem;
+      color: var(--muted)
+    }
+
+    .art-dialog-badge {
+      background: var(--mist);
+      color: var(--blue);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px
+    }
+
+    .art-dialog-body h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      margin-bottom: 18px
+    }
+
+    .art-dialog-content p {
+      margin-bottom: 14px;
+      color: var(--ink)
+    }
+
+    .art-dialog-foot {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .footer-admin {
+      color: rgba(255, 255, 255, .72);
+      font-size: .86rem;
+      text-decoration: underline;
+      margin-left: 10px
+    }
+
+    .footer-admin:hover {
+      color: var(--gold)
+    }
+
+    @media(max-width:920px) {
+      .art-slide {
+        flex: 0 0 calc((100% - 22px) / 2)
+      }
+    }
+
+    @media(max-width:640px) {
+      .art-head {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .art-slide {
+        flex: 0 0 100%
+      }
+
+      .art-dialog-body {
+        padding: 22px 20px 26px
+      }
+    }
+
     @media(prefers-reduced-motion:reduce) {
       html {
         scroll-behavior: auto
@@ -1010,7 +1335,7 @@
           height="360" alt=""><img src="gambar/logo-nama.png" width="640" height="84" alt="Asa Jasa"></a>
       <nav id="nav" aria-label="Menu utama">
         <a href="#layanan" data-i18n="nav_services">Layanan</a><a href="#cara-kerja" data-i18n="nav_steps">Cara Kerja</a><a href="#harga" data-i18n="nav_price">Harga</a><a href="#faq" data-i18n="nav_faq">Tanya
-          Jawab</a><a href="#kontak" data-i18n="nav_contact">Kontak</a>
+          Jawab</a><a href="#artikel" data-i18n="nav_articles">Artikel</a><a href="#kontak" data-i18n="nav_contact">Kontak</a>
         <a class="btn btn-navy" href="#kontak" data-wa="layanan Asa Jasa" data-wa-en="Asa Jasa services" data-i18n="nav_cta">Konsultasi Gratis</a>
       </nav>
       <div class="lang" role="group" aria-label="Pilih bahasa">
@@ -1267,7 +1592,30 @@
       </div>
     </section>
 
-    <section id="kontak">
+    <section id="artikel">
+      <div class="wrap">
+        <div class="art-head">
+          <div class="intro">
+            <h2 data-i18n="articles_title">Artikel &amp; Edukasi</h2>
+            <p data-i18n="articles_intro">Panduan praktis seputar pendirian usaha, perizinan, sertifikasi, dan pengembangan digital.</p>
+          </div>
+          <div class="art-controls" aria-label="Kontrol geser artikel">
+            <button type="button" class="art-btn" id="art-prev" aria-label="Artikel sebelumnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="art-btn" id="art-next" aria-label="Artikel berikutnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="art-viewport" id="art-viewport">
+          <div class="art-track" id="daftar-artikel"></div>
+        </div>
+        <div class="art-dots" id="art-dots" role="tablist" aria-label="Navigasi halaman artikel"></div>
+      </div>
+    </section>
+
+    <section id="kontak" class="mist">
       <div class="wrap contact">
         <div>
           <h2 data-i18n="contact_title">Ceritakan usaha Anda, kami bantu tentukan langkahnya</h2>
@@ -1315,7 +1663,7 @@
       <div>
         <p data-i18n="footer_note">Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi
           pemerintah lainnya.</p>
-        <p>© <span id="tahun">2026</span> Asa Jasa</p>
+        <p>© <span id="tahun">2026</span> Asa Jasa <a href="admin.html" class="footer-admin" data-i18n="footer_admin">Admin Artikel</a></p>
         <div class="social">
           <a class="btn btn-social" href="https://www.instagram.com/asajasa25/" target="_blank" rel="noopener"><svg
               aria-hidden="true">
@@ -1334,8 +1682,31 @@
       viewBox="0 0 24 24">
       <use href="#wa" />
     </svg></a>
+  <div class="art-modal" id="art-modal" role="dialog" aria-modal="true" aria-labelledby="art-modal-title" hidden>
+    <div class="art-dialog">
+      <button type="button" class="art-dialog-close" id="art-modal-close" aria-label="Tutup artikel">&times;</button>
+      <img class="art-dialog-img" id="art-modal-img" src="" alt="">
+      <div class="art-dialog-body">
+        <div class="art-dialog-meta">
+          <span class="art-dialog-badge" id="art-modal-cat"></span>
+          <span id="art-modal-date"></span>
+          <span id="art-modal-author"></span>
+        </div>
+        <h2 id="art-modal-title"></h2>
+        <div class="art-dialog-content" id="art-modal-content"></div>
+        <div class="art-dialog-foot">
+          <a class="btn btn-wa" id="art-modal-wa" href="#kontak" data-wa="artikel Asa Jasa" data-wa-en="Asa Jasa article">
+            <svg aria-hidden="true"><use href="#wa" /></svg>
+            <span data-i18n="articles_consult">Konsultasi topik ini</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" role="status" hidden></div>
 
+  <script src="articles-data.js"></script>
   <script>
     /* Daftar harga: [nama ID, ket ID, nama EN, ket EN, harga]. Harga kosong tampil sebagai "Minta penawaran" / "Request a quote". */
     const HARGA = [
@@ -1365,6 +1736,7 @@
         nav_steps: "Cara Kerja",
         nav_price: "Harga",
         nav_faq: "Tanya Jawab",
+        nav_articles: "Artikel",
         nav_contact: "Kontak",
         nav_cta: "Konsultasi Gratis",
         hero_title_hi: "Izin usaha, sertifikasi, dan website.",
@@ -1452,6 +1824,14 @@
         contact_hours: "Jam buka",
         hours_value: "08.00 - 17.00 WIB",
         footer_note: "Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi pemerintah lainnya.",
+        footer_admin: "Admin Artikel",
+        articles_title: "Artikel & Edukasi",
+        articles_intro: "Panduan praktis seputar pendirian usaha, perizinan, sertifikasi, dan pengembangan digital.",
+        articles_read: "Baca selengkapnya",
+        articles_empty: "Belum ada artikel yang dipublikasikan.",
+        articles_consult: "Konsultasi topik ini",
+        articles_prev: "Artikel sebelumnya",
+        articles_next: "Artikel berikutnya",
         wa_prefix: "Halo Asa Jasa, saya ingin konsultasi tentang ",
         wa_missing: "Nomor WhatsApp belum diisi. Tombol ini aktif setelah nomornya ditambahkan."
       },
@@ -1468,6 +1848,7 @@
         nav_steps: "How It Works",
         nav_price: "Pricing",
         nav_faq: "FAQ",
+        nav_articles: "Articles",
         nav_contact: "Contact",
         nav_cta: "Free Consultation",
         hero_title_hi: "Business licensing, certification, and websites.",
@@ -1555,6 +1936,14 @@
         contact_hours: "Hours",
         hours_value: "8:00 AM - 5:00 PM WIB",
         footer_note: "Asa Jasa is a private consultancy and is not affiliated with OSS, BPJPH, DJKI, BSN, or any other government agency.",
+        footer_admin: "Article Admin",
+        articles_title: "Articles & Insights",
+        articles_intro: "Practical guides on business incorporation, licensing, certification, and digital development.",
+        articles_read: "Read more",
+        articles_empty: "No published articles yet.",
+        articles_consult: "Consult on this topic",
+        articles_prev: "Previous article",
+        articles_next: "Next article",
         wa_prefix: "Hello Asa Jasa, I would like to consult about ",
         wa_missing: "WhatsApp number is not set yet. This button will activate once a number is added."
       }
@@ -1659,9 +2048,275 @@
       });
 
       renderPricing(currentLang);
+      renderArticles(currentLang);
       updateWhatsAppLinks(currentLang);
       try { localStorage.setItem("asajasa_lang", currentLang); } catch (e) {}
     }
+
+    /* ===== ARTIKEL CAROUSEL (AUTO-SLIDE) & MODAL ===== */
+    let artIndex = 0;
+    let artAutoTimer = null;
+    let artPaused = false;
+    let artList = [];
+
+    function getArtVisibleCount() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 920) return 2;
+      return 3;
+    }
+
+    function formatArtDate(dateStr, lang) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString(lang === "en" ? "en-US" : "id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function getArtField(art, base, lang) {
+      if (lang === "en") return art[base + "_en"] || art[base + "_id"] || "";
+      return art[base + "_id"] || art[base + "_en"] || "";
+    }
+
+    function updateArtCarousel() {
+      const track = $("#daftar-artikel");
+      const dotsWrap = $("#art-dots");
+      if (!track || !artList.length) return;
+
+      const visible = getArtVisibleCount();
+      const maxIndex = Math.max(0, artList.length - visible);
+      if (artIndex > maxIndex) artIndex = 0;
+      if (artIndex < 0) artIndex = maxIndex;
+
+      const firstSlide = track.children[0];
+      const gap = 22;
+      const stepPx = firstSlide ? firstSlide.getBoundingClientRect().width + gap : 0;
+      track.style.transform = "translateX(" + (-artIndex * stepPx) + "px)";
+
+      const dots = dotsWrap.querySelectorAll(".art-dot");
+      dots.forEach((dot, idx) => {
+        dot.setAttribute("aria-selected", idx === artIndex ? "true" : "false");
+      });
+    }
+
+    function stopArtAuto() {
+      if (artAutoTimer) {
+        clearInterval(artAutoTimer);
+        artAutoTimer = null;
+      }
+    }
+
+    function startArtAuto() {
+      stopArtAuto();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const visible = getArtVisibleCount();
+      if (artList.length <= visible) return;
+      artAutoTimer = setInterval(() => {
+        if (artPaused) return;
+        const maxIndex = Math.max(0, artList.length - getArtVisibleCount());
+        artIndex = artIndex >= maxIndex ? 0 : artIndex + 1;
+        updateArtCarousel();
+      }, 4500);
+    }
+
+    function openArtModal(art) {
+      const modal = $("#art-modal");
+      const lang = currentLang;
+      const title = getArtField(art, "title", lang);
+      const cat = getArtField(art, "category", lang);
+      const body = getArtField(art, "content", lang) || getArtField(art, "excerpt", lang);
+
+      const imgEl = $("#art-modal-img");
+      if (art.image) {
+        imgEl.src = art.image;
+        imgEl.alt = title;
+        imgEl.hidden = false;
+      } else {
+        imgEl.hidden = true;
+      }
+
+      $("#art-modal-cat").textContent = cat || (lang === "en" ? "Article" : "Artikel");
+      $("#art-modal-date").textContent = formatArtDate(art.date, lang);
+      $("#art-modal-author").textContent = art.author ? "• " + art.author : "";
+      $("#art-modal-title").textContent = title;
+
+      const contentEl = $("#art-modal-content");
+      contentEl.innerHTML = "";
+      body.split(/\n\s*\n/).forEach(para => {
+        const trimmed = para.trim();
+        if (!trimmed) return;
+        const p = document.createElement("p");
+        p.textContent = trimmed;
+        contentEl.append(p);
+      });
+
+      const waBtn = $("#art-modal-wa");
+      waBtn.dataset.wa = art.title_id || title;
+      waBtn.dataset.waEn = art.title_en || title;
+      updateWhatsAppLinks(lang);
+
+      artPaused = true;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("#art-modal-close").focus();
+    }
+
+    function closeArtModal() {
+      const modal = $("#art-modal");
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      artPaused = false;
+    }
+
+    function renderArticles(lang) {
+      const track = $("#daftar-artikel");
+      const dotsWrap = $("#art-dots");
+      const t = I18N[lang];
+      if (!track || !window.AsaArtikelStore) return;
+
+      artList = window.AsaArtikelStore.getPublished();
+      track.innerHTML = "";
+      dotsWrap.innerHTML = "";
+
+      $("#art-prev").setAttribute("aria-label", t.articles_prev);
+      $("#art-next").setAttribute("aria-label", t.articles_next);
+
+      if (!artList.length) {
+        const empty = document.createElement("div");
+        empty.className = "art-empty";
+        empty.textContent = t.articles_empty;
+        track.append(empty);
+        stopArtAuto();
+        return;
+      }
+
+      artList.forEach(art => {
+        const title = getArtField(art, "title", lang);
+        const cat = getArtField(art, "category", lang);
+        const excerpt = getArtField(art, "excerpt", lang);
+
+        const slide = document.createElement("article");
+        slide.className = "art-slide";
+
+        const thumb = document.createElement("div");
+        thumb.className = "art-thumb";
+        const img = document.createElement("img");
+        img.src = art.image || "gambar/layanan-web.jpg";
+        img.alt = title;
+        img.loading = "lazy";
+        thumb.append(img);
+
+        if (cat) {
+          const badge = document.createElement("span");
+          badge.className = "art-cat";
+          badge.textContent = cat;
+          thumb.append(badge);
+        }
+
+        const body = document.createElement("div");
+        body.className = "art-body";
+
+        const meta = document.createElement("div");
+        meta.className = "art-meta";
+        meta.textContent = [formatArtDate(art.date, lang), art.author].filter(Boolean).join(" • ");
+
+        const h3 = document.createElement("h3");
+        h3.textContent = title;
+
+        const p = document.createElement("p");
+        p.textContent = excerpt;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "art-read";
+        btn.innerHTML = t.articles_read + " <span aria-hidden='true'>&rarr;</span>";
+        btn.addEventListener("click", () => openArtModal(art));
+
+        slide.style.cursor = "pointer";
+        slide.addEventListener("click", e => {
+          if (!e.target.closest("button")) openArtModal(art);
+        });
+
+        body.append(meta, h3, p, btn);
+        slide.append(thumb, body);
+        track.append(slide);
+      });
+
+      const pageCount = Math.max(1, artList.length - getArtVisibleCount() + 1);
+      for (let i = 0; i < pageCount; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "art-dot";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", (lang === "en" ? "Slide " : "Geser ") + (i + 1));
+        dot.addEventListener("click", () => {
+          artIndex = i;
+          updateArtCarousel();
+          startArtAuto();
+        });
+        dotsWrap.append(dot);
+      }
+
+      updateArtCarousel();
+      startArtAuto();
+    }
+
+    $("#art-prev").addEventListener("click", () => {
+      if (!artList.length) return;
+      const maxIndex = Math.max(0, artList.length - getArtVisibleCount());
+      artIndex = artIndex <= 0 ? maxIndex : artIndex - 1;
+      updateArtCarousel();
+      startArtAuto();
+    });
+
+    $("#art-next").addEventListener("click", () => {
+      if (!artList.length) return;
+      const maxIndex = Math.max(0, artList.length - getArtVisibleCount());
+      artIndex = artIndex >= maxIndex ? 0 : artIndex + 1;
+      updateArtCarousel();
+      startArtAuto();
+    });
+
+    const artViewport = $("#art-viewport");
+    artViewport.addEventListener("mouseenter", () => { artPaused = true; });
+    artViewport.addEventListener("mouseleave", () => { artPaused = false; });
+    artViewport.addEventListener("focusin", () => { artPaused = true; });
+    artViewport.addEventListener("focusout", () => { artPaused = false; });
+
+    let touchStartX = 0;
+    artViewport.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].clientX;
+      artPaused = true;
+    }, { passive: true });
+    artViewport.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        const maxIndex = Math.max(0, artList.length - getArtVisibleCount());
+        if (dx < 0) artIndex = artIndex >= maxIndex ? 0 : artIndex + 1;
+        else artIndex = artIndex <= 0 ? maxIndex : artIndex - 1;
+        updateArtCarousel();
+      }
+      artPaused = false;
+    }, { passive: true });
+
+    $("#art-modal-close").addEventListener("click", closeArtModal);
+    $("#art-modal").addEventListener("click", e => {
+      if (e.target === $("#art-modal")) closeArtModal();
+    });
+
+    window.addEventListener("resize", () => {
+      renderArticles(currentLang);
+    });
+
+    window.addEventListener("storage", e => {
+      if (e.key === window.AsaArtikelStore.STORAGE_KEY) {
+        renderArticles(currentLang);
+      }
+    });
 
     $$("[data-info]").forEach(e => {
       const k = e.dataset.info, v = USAHA[k];
@@ -1691,7 +2346,12 @@
     };
     menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
     nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        closeArtModal();
+      }
+    });
     $("#tahun").textContent = new Date().getFullYear();
 
     const paramLang = new URLSearchParams(location.search).get("lang");
