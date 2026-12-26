@@ -264,6 +264,34 @@
       margin: auto
     }
 
+    .lang {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      flex: none
+    }
+
+    .lang button {
+      border: 0;
+      background: #fff;
+      color: var(--muted);
+      font: 700 .8rem/1 inherit;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background .15s, color .15s
+    }
+
+    .lang button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .lang button:hover:not([aria-pressed="true"]) {
+      background: var(--mist);
+      color: var(--navy)
+    }
+
     /* Pembuka */
     .hero {
       background: linear-gradient(115deg, var(--navy) 30%, #052259);
@@ -884,20 +912,24 @@
     </symbol>
   </svg>
 
-  <a class="skip" href="#utama">Lewati ke isi halaman</a>
+  <a class="skip" href="#utama" data-i18n="skip">Lewati ke isi halaman</a>
   <header>
     <div class="wrap bar">
       <a class="brand" href="#utama" aria-label="Asa Jasa, ke bagian atas"><img src="gambar/logo-simbol.png" width="480"
           height="360" alt=""><img src="gambar/logo-nama.png" width="640" height="84" alt="Asa Jasa"></a>
+      <nav id="nav" aria-label="Menu utama">
+        <a href="#layanan" data-i18n="nav_services">Layanan</a><a href="#cara-kerja" data-i18n="nav_steps">Cara Kerja</a><a href="#harga" data-i18n="nav_price">Harga</a><a href="#faq" data-i18n="nav_faq">Tanya
+          Jawab</a><a href="#kontak" data-i18n="nav_contact">Kontak</a>
+        <a class="btn btn-navy" href="#kontak" data-wa="layanan Asa Jasa" data-wa-en="Asa Jasa services" data-i18n="nav_cta">Konsultasi Gratis</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Pilih bahasa">
+        <button type="button" data-set-lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
       <button class="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round">
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg></button>
-      <nav id="nav" aria-label="Menu utama">
-        <a href="#layanan">Layanan</a><a href="#cara-kerja">Cara Kerja</a><a href="#harga">Harga</a><a href="#faq">Tanya
-          Jawab</a><a href="#kontak">Kontak</a>
-        <a class="btn btn-navy" href="#kontak" data-wa="layanan Asa Jasa">Konsultasi Gratis</a>
-      </nav>
     </div>
   </header>
 
@@ -905,21 +937,21 @@
     <section class="hero">
       <div class="wrap">
         <div>
-          <h1>Izin usaha, sertifikasi, dan website. Diurus Tim Profesional.</h1>
-          <p class="lead">Asa Jasa membantu Anda mendirikan perusahaan, melengkapi izin, mendaftarkan merek, mengurus
+          <h1 data-i18n="hero_title">Izin usaha, sertifikasi, dan website. Diurus Tim Profesional.</h1>
+          <p class="lead" data-i18n="hero_lead">Asa Jasa membantu Anda mendirikan perusahaan, melengkapi izin, mendaftarkan merek, mengurus
             sertifikasi, sampai membuat website untuk usaha Anda.</p>
           <div class="cta">
-            <a class="btn btn-gold" href="#kontak" data-wa="layanan Asa Jasa"><svg aria-hidden="true">
+            <a class="btn btn-gold" href="#kontak" data-wa="layanan Asa Jasa" data-wa-en="Asa Jasa services"><svg aria-hidden="true">
                 <use href="#wa" />
-              </svg>Konsultasi Gratis</a>
-            <a class="btn btn-line" href="#layanan">Lihat Layanan</a>
+              </svg><span data-i18n="hero_cta">Konsultasi Gratis</span></a>
+            <a class="btn btn-line" href="#layanan" data-i18n="hero_more">Lihat Layanan</a>
           </div>
-          <p class="note">Asa Jasa adalah konsultan swasta, bukan instansi pemerintah. Biaya jasa kami terpisah dari
+          <p class="note" data-i18n="hero_note">Asa Jasa adalah konsultan swasta, bukan instansi pemerintah. Biaya jasa kami terpisah dari
             biaya resmi negara.</p>
         </div>
         <figure class="founder">
           <img src="gambar/founder.webp" width="982" height="1369" alt="Foto Ade Syariful Allam, Founder Asa Jasa">
-          <figcaption><strong>Ade Syariful Allam, S.Sos., M.E</strong>Founder</figcaption>
+          <figcaption><strong>Ade Syariful Allam, S.Sos., M.E</strong><span data-i18n="founder_role">Founder</span></figcaption>
         </figure>
       </div>
     </section>
@@ -927,23 +959,23 @@
     <section>
       <div class="wrap">
         <div class="intro">
-          <h2>Mulai dari kondisi usaha Anda</h2>
-          <p>Belum tahu izin apa yang diperlukan? Pilih yang paling mirip, lalu kami bantu petakan langkahnya.</p>
+          <h2 data-i18n="paths_title">Mulai dari kondisi usaha Anda</h2>
+          <p data-i18n="paths_intro">Belum tahu izin apa yang diperlukan? Pilih yang paling mirip, lalu kami bantu petakan langkahnya.</p>
         </div>
         <div class="paths">
-          <a href="#kontak" data-wa="usaha baru / UMKM">
-            <h3>UMKM dan usaha baru</h3>
-            <p>Pilih bentuk usaha, urus NIB, daftarkan merek, dan siapkan sertifikasi halal.</p><span class="more">Tanya
+          <a href="#kontak" data-wa="usaha baru / UMKM" data-wa-en="new business / MSME">
+            <h3 data-i18n="path1_title">UMKM dan usaha baru</h3>
+            <p data-i18n="path1_desc">Pilih bentuk usaha, urus NIB, daftarkan merek, dan siapkan sertifikasi halal.</p><span class="more" data-i18n="path1_more">Tanya
               untuk usaha baru</span>
           </a>
-          <a href="#kontak" data-wa="kebutuhan perusahaan">
-            <h3>Perusahaan berjalan</h3>
-            <p>Lengkapi izin sektoral, penuhi standar ISO atau SNI, dan perbarui website.</p><span class="more">Tanya
+          <a href="#kontak" data-wa="kebutuhan perusahaan" data-wa-en="corporate needs">
+            <h3 data-i18n="path2_title">Perusahaan berjalan</h3>
+            <p data-i18n="path2_desc">Lengkapi izin sektoral, penuhi standar ISO atau SNI, dan perbarui website.</p><span class="more" data-i18n="path2_more">Tanya
               untuk perusahaan</span>
           </a>
-          <a href="#kontak" data-wa="pendirian PT PMA">
-            <h3>Investor asing</h3>
-            <p>Dirikan PT PMA dan urus perizinan usaha sesuai bidang yang dijalankan.</p><span class="more">Tanya soal
+          <a href="#kontak" data-wa="pendirian PT PMA" data-wa-en="PT PMA incorporation">
+            <h3 data-i18n="path3_title">Investor asing</h3>
+            <p data-i18n="path3_desc">Dirikan PT PMA dan urus perizinan usaha sesuai bidang yang dijalankan.</p><span class="more" data-i18n="path3_more">Tanya soal
               PT PMA</span>
           </a>
         </div>
@@ -953,87 +985,87 @@
     <section id="layanan" class="mist">
       <div class="wrap">
         <div class="intro">
-          <h2>Layanan Asa Jasa</h2>
-          <p>Ambil satu layanan saja, atau gabungkan beberapa sekaligus.</p>
+          <h2 data-i18n="services_title">Layanan Asa Jasa</h2>
+          <p data-i18n="services_intro">Ambil satu layanan saja, atau gabungkan beberapa sekaligus.</p>
         </div>
         <div class="cards">
-          <a class="card" href="#kontak" data-wa="Pendirian Perusahaan">
+          <a class="card" href="#kontak" data-wa="Pendirian Perusahaan" data-wa-en="Company Incorporation">
             <div class="art"><img src="gambar/layanan-pendirian.jpg" alt="Ilustrasi Pendirian Perusahaan"
                 loading="lazy"></div>
             <div class="body">
-              <h3>Pendirian Perusahaan</h3>
-              <p>Pendirian PT, PT Perorangan, CV, dan PT PMA, dari pemilihan nama sampai dokumen perusahaan siap
+              <h3 data-i18n="svc1_title">Pendirian Perusahaan</h3>
+              <p data-i18n="svc1_desc">Pendirian PT, PT Perorangan, CV, dan PT PMA, dari pemilihan nama sampai dokumen perusahaan siap
                 dipakai.</p>
               <ul class="tags">
                 <li>PT</li>
                 <li>CV</li>
                 <li>PT PMA</li>
-              </ul><span class="more">Tanya layanan ini</span>
+              </ul><span class="more" data-i18n="svc_more">Tanya layanan ini</span>
             </div>
           </a>
-          <a class="card" href="#kontak" data-wa="Perizinan Usaha">
+          <a class="card" href="#kontak" data-wa="Perizinan Usaha" data-wa-en="Business Licensing">
             <div class="art"><img src="gambar/layanan-perizinan.jpg" alt="Ilustrasi Perizinan Usaha" loading="lazy">
             </div>
             <div class="body">
-              <h3>Perizinan Usaha</h3>
-              <p>NIB lewat OSS dan izin khusus sesuai bidang, misalnya restoran, kafe, klinik, dan apotek.</p>
+              <h3 data-i18n="svc2_title">Perizinan Usaha</h3>
+              <p data-i18n="svc2_desc">NIB lewat OSS dan izin khusus sesuai bidang, misalnya restoran, kafe, klinik, dan apotek.</p>
               <ul class="tags">
                 <li>OSS</li>
                 <li>NIB</li>
-                <li>Izin sektoral</li>
-              </ul><span class="more">Tanya layanan ini</span>
+                <li data-i18n="svc2_tag3">Izin sektoral</li>
+              </ul><span class="more" data-i18n="svc_more">Tanya layanan ini</span>
             </div>
           </a>
-          <a class="card" href="#kontak" data-wa="HAKI & Pendaftaran Merek">
+          <a class="card" href="#kontak" data-wa="HAKI & Pendaftaran Merek" data-wa-en="IP & Trademark Registration">
             <div class="art"><img src="gambar/layanan-haki.jpg" alt="Ilustrasi HAKI dan Pendaftaran Merek"
                 loading="lazy"></div>
             <div class="body">
-              <h3>HAKI & Pendaftaran Merek</h3>
-              <p>Lindungi nama dan logo usaha Anda. Kami bantu penelusuran awal dan pengajuan ke DJKI.</p>
+              <h3 data-i18n="svc3_title">HAKI &amp; Pendaftaran Merek</h3>
+              <p data-i18n="svc3_desc">Lindungi nama dan logo usaha Anda. Kami bantu penelusuran awal dan pengajuan ke DJKI.</p>
               <ul class="tags">
-                <li>Merek</li>
-                <li>Hak cipta</li>
-                <li>Paten</li>
-              </ul><span class="more">Tanya layanan ini</span>
+                <li data-i18n="svc3_tag1">Merek</li>
+                <li data-i18n="svc3_tag2">Hak cipta</li>
+                <li data-i18n="svc3_tag3">Paten</li>
+              </ul><span class="more" data-i18n="svc_more">Tanya layanan ini</span>
             </div>
           </a>
-          <a class="card" href="#kontak" data-wa="Sertifikasi Halal BPJPH">
+          <a class="card" href="#kontak" data-wa="Sertifikasi Halal BPJPH" data-wa-en="BPJPH Halal Certification">
             <div class="art"><img src="gambar/layanan-halal.jpg" alt="Ilustrasi Sertifikasi Halal BPJPH" loading="lazy">
             </div>
             <div class="body">
-              <h3>Sertifikasi Halal BPJPH</h3>
-              <p>Pendampingan pengajuan sertifikat halal ke BPJPH, dari data bahan dan proses produksi hingga
+              <h3 data-i18n="svc4_title">Sertifikasi Halal BPJPH</h3>
+              <p data-i18n="svc4_desc">Pendampingan pengajuan sertifikat halal ke BPJPH, dari data bahan dan proses produksi hingga
                 pemeriksaan.</p>
               <ul class="tags">
                 <li>Halal</li>
                 <li>BPJPH</li>
-                <li>Produk & usaha kuliner</li>
-              </ul><span class="more">Tanya layanan ini</span>
+                <li data-i18n="svc4_tag3">Produk &amp; usaha kuliner</li>
+              </ul><span class="more" data-i18n="svc_more">Tanya layanan ini</span>
             </div>
           </a>
-          <a class="card" href="#kontak" data-wa="Sertifikasi ISO & SNI">
+          <a class="card" href="#kontak" data-wa="Sertifikasi ISO & SNI" data-wa-en="ISO & SNI Certification">
             <div class="art"><img src="gambar/layanan-iso.jpg" alt="Ilustrasi Sertifikasi ISO dan SNI" loading="lazy">
             </div>
             <div class="body">
-              <h3>Sertifikasi ISO & SNI</h3>
-              <p>Persiapan dokumen dan pendampingan audit agar sistem kerja atau produk Anda memenuhi standar.</p>
+              <h3 data-i18n="svc5_title">Sertifikasi ISO &amp; SNI</h3>
+              <p data-i18n="svc5_desc">Persiapan dokumen dan pendampingan audit agar sistem kerja atau produk Anda memenuhi standar.</p>
               <ul class="tags">
                 <li>ISO</li>
                 <li>SNI</li>
-                <li>Pendampingan audit</li>
-              </ul><span class="more">Tanya layanan ini</span>
+                <li data-i18n="svc5_tag3">Pendampingan audit</li>
+              </ul><span class="more" data-i18n="svc_more">Tanya layanan ini</span>
             </div>
           </a>
-          <a class="card" href="#kontak" data-wa="Web Development">
+          <a class="card" href="#kontak" data-wa="Web Development" data-wa-en="Web Development">
             <div class="art"><img src="gambar/layanan-web.jpg" alt="Ilustrasi Web Development" loading="lazy"></div>
             <div class="body">
-              <h3>Web Development</h3>
-              <p>Pembuatan website profil perusahaan, toko online, dan aplikasi web yang nyaman dibuka di HP.</p>
+              <h3 data-i18n="svc6_title">Web Development</h3>
+              <p data-i18n="svc6_desc">Pembuatan website profil perusahaan, toko online, dan aplikasi web yang nyaman dibuka di HP.</p>
               <ul class="tags">
-                <li>Profil perusahaan</li>
-                <li>Toko online</li>
-                <li>Aplikasi web</li>
-              </ul><span class="more">Tanya layanan ini</span>
+                <li data-i18n="svc6_tag1">Profil perusahaan</li>
+                <li data-i18n="svc6_tag2">Toko online</li>
+                <li data-i18n="svc6_tag3">Aplikasi web</li>
+              </ul><span class="more" data-i18n="svc_more">Tanya layanan ini</span>
             </div>
           </a>
         </div>
@@ -1042,23 +1074,23 @@
 
     <section>
       <div class="wrap why">
-        <h2>Urusan legal dan digital di satu tempat</h2>
+        <h2 data-i18n="why_title">Urusan legal dan digital di satu tempat</h2>
         <dl>
           <div>
-            <dt>Satu tim untuk semua</dt>
-            <dd>Izin, sertifikasi, dan website dibahas oleh tim profesional berpengalaman.</dd>
+            <dt data-i18n="why1_title">Satu tim untuk semua</dt>
+            <dd data-i18n="why1_desc">Izin, sertifikasi, dan website dibahas oleh tim profesional berpengalaman.</dd>
           </div>
           <div>
-            <dt>Bahasa yang mudah</dt>
-            <dd>Kami jelaskan syarat dan prosesnya tanpa istilah yang membingungkan.</dd>
+            <dt data-i18n="why2_title">Bahasa yang mudah</dt>
+            <dd data-i18n="why2_desc">Kami jelaskan syarat dan prosesnya tanpa istilah yang membingungkan.</dd>
           </div>
           <div>
-            <dt>Biaya dijelaskan di awal</dt>
-            <dd>Anda menerima rincian biaya jasa dan biaya resmi sebelum mulai.</dd>
+            <dt data-i18n="why3_title">Biaya dijelaskan di awal</dt>
+            <dd data-i18n="why3_desc">Anda menerima rincian biaya jasa dan biaya resmi sebelum mulai.</dd>
           </div>
           <div>
-            <dt>Layanan sesuai kebutuhan</dt>
-            <dd>Kami mulai dari kegiatan usaha Anda, lalu menentukan apa yang perlu diurus.</dd>
+            <dt data-i18n="why4_title">Layanan sesuai kebutuhan</dt>
+            <dd data-i18n="why4_desc">Kami mulai dari kegiatan usaha Anda, lalu menentukan apa yang perlu diurus.</dd>
           </div>
         </dl>
       </div>
@@ -1067,24 +1099,24 @@
     <section id="cara-kerja" class="steps-sec">
       <div class="wrap">
         <div class="intro">
-          <h2>Empat langkah dari tanya sampai selesai</h2>
+          <h2 data-i18n="steps_title">Empat langkah dari tanya sampai selesai</h2>
         </div>
         <ol class="steps">
           <li>
-            <h3>Ceritakan kebutuhan</h3>
-            <p>Hubungi kami lewat WhatsApp. Konsultasi awal gratis.</p>
+            <h3 data-i18n="step1_title">Ceritakan kebutuhan</h3>
+            <p data-i18n="step1_desc">Hubungi kami lewat WhatsApp. Konsultasi awal gratis.</p>
           </li>
           <li>
-            <h3>Terima penawaran</h3>
-            <p>Kami kirim daftar syarat, perkiraan waktu, dan rincian biaya.</p>
+            <h3 data-i18n="step2_title">Terima penawaran</h3>
+            <p data-i18n="step2_desc">Kami kirim daftar syarat, perkiraan waktu, dan rincian biaya.</p>
           </li>
           <li>
-            <h3>Kami kerjakan</h3>
-            <p>Dokumen disiapkan dan diajukan, atau website mulai dibuat.</p>
+            <h3 data-i18n="step3_title">Kami kerjakan</h3>
+            <p data-i18n="step3_desc">Dokumen disiapkan dan diajukan, atau website mulai dibuat.</p>
           </li>
           <li>
-            <h3>Serah terima</h3>
-            <p>Anda menerima hasilnya beserta penjelasan langkah berikutnya.</p>
+            <h3 data-i18n="step4_title">Serah terima</h3>
+            <p data-i18n="step4_desc">Anda menerima hasilnya beserta penjelasan langkah berikutnya.</p>
           </li>
         </ol>
       </div>
@@ -1093,40 +1125,40 @@
     <section id="harga">
       <div class="wrap">
         <div class="intro">
-          <h2>Harga layanan</h2>
-          <p>Pilih layanan untuk meminta rincian biaya lewat WhatsApp.</p>
+          <h2 data-i18n="price_title">Harga layanan</h2>
+          <p data-i18n="price_intro">Pilih layanan untuk meminta rincian biaya lewat WhatsApp.</p>
         </div>
         <ul class="price" id="daftar-harga"></ul>
-        <p class="small">Biaya bergantung pada jenis usaha, lokasi, dan kelengkapan dokumen. Biaya resmi negara dihitung
+        <p class="small" data-i18n="price_note">Biaya bergantung pada jenis usaha, lokasi, dan kelengkapan dokumen. Biaya resmi negara dihitung
           terpisah dari biaya jasa.</p>
       </div>
     </section>
 
     <section id="faq" class="mist">
       <div class="wrap faq">
-        <h2>Pertanyaan yang sering diajukan</h2>
+        <h2 data-i18n="faq_title">Pertanyaan yang sering diajukan</h2>
         <div>
           <details open>
-            <summary>Apakah konsultasi dikenakan biaya?</summary>
-            <p>Konsultasi awal gratis. Biaya baru berlaku setelah Anda menyetujui penawaran kami.</p>
+            <summary data-i18n="faq1_q">Apakah konsultasi dikenakan biaya?</summary>
+            <p data-i18n="faq1_a">Konsultasi awal gratis. Biaya baru berlaku setelah Anda menyetujui penawaran kami.</p>
           </details>
           <details>
-            <summary>Sebaiknya pilih PT, PT Perorangan, atau CV?</summary>
-            <p>Tergantung jumlah pendiri, skala usaha, dan rencana ke depan. PT Perorangan bisa didirikan satu orang
+            <summary data-i18n="faq2_q">Sebaiknya pilih PT, PT Perorangan, atau CV?</summary>
+            <p data-i18n="faq2_a">Tergantung jumlah pendiri, skala usaha, dan rencana ke depan. PT Perorangan bisa didirikan satu orang
               untuk usaha mikro dan kecil, sedangkan PT biasa dan CV memerlukan minimal dua orang.</p>
           </details>
           <details>
-            <summary>Berapa lama prosesnya?</summary>
-            <p>Setiap layanan berbeda, dan sebagian bergantung pada pemeriksaan instansi atau lembaga terkait. Perkiraan
+            <summary data-i18n="faq3_q">Berapa lama prosesnya?</summary>
+            <p data-i18n="faq3_a">Setiap layanan berbeda, dan sebagian bergantung pada pemeriksaan instansi atau lembaga terkait. Perkiraan
               waktunya kami cantumkan di penawaran.</p>
           </details>
           <details>
-            <summary>Siapa yang menerbitkan sertifikat halal?</summary>
-            <p>Sertifikat halal diterbitkan oleh BPJPH. Asa Jasa membantu persiapan dan pengajuannya.</p>
+            <summary data-i18n="faq4_q">Siapa yang menerbitkan sertifikat halal?</summary>
+            <p data-i18n="faq4_a">Sertifikat halal diterbitkan oleh BPJPH. Asa Jasa membantu persiapan dan pengajuannya.</p>
           </details>
           <details>
-            <summary>Bisakah hanya memesan website?</summary>
-            <p>Bisa. Web Development dapat dipesan terpisah dari layanan perizinan.</p>
+            <summary data-i18n="faq5_q">Bisakah hanya memesan website?</summary>
+            <p data-i18n="faq5_a">Bisa. Web Development dapat dipesan terpisah dari layanan perizinan.</p>
           </details>
         </div>
       </div>
@@ -1135,11 +1167,11 @@
     <section id="kontak">
       <div class="wrap contact">
         <div>
-          <h2>Ceritakan usaha Anda, kami bantu tentukan langkahnya</h2>
-          <p>Cukup sebutkan jenis usaha dan kebutuhan Anda. Tidak harus tahu nama izinnya.</p>
-          <a class="btn btn-wa" href="#kontak" data-wa="layanan Asa Jasa"><svg aria-hidden="true">
+          <h2 data-i18n="contact_title">Ceritakan usaha Anda, kami bantu tentukan langkahnya</h2>
+          <p data-i18n="contact_desc">Cukup sebutkan jenis usaha dan kebutuhan Anda. Tidak harus tahu nama izinnya.</p>
+          <a class="btn btn-wa" href="#kontak" data-wa="layanan Asa Jasa" data-wa-en="Asa Jasa services"><svg aria-hidden="true">
               <use href="#wa" />
-            </svg>Chat WhatsApp</a>
+            </svg><span data-i18n="contact_cta">Chat WhatsApp</span></a>
         </div>
         <dl>
           <div>
@@ -1151,11 +1183,11 @@
             <dd data-info="email"></dd>
           </div>
           <div>
-            <dt>Alamat</dt>
+            <dt data-i18n="contact_addr">Alamat</dt>
             <dd data-info="alamat"></dd>
           </div>
           <div>
-            <dt>Jam buka</dt>
+            <dt data-i18n="contact_hours">Jam buka</dt>
             <dd data-info="jam"></dd>
           </div>
         </dl>
@@ -1168,43 +1200,310 @@
       <img src="gambar/logo-asajasa.png" width="900" height="556"
         alt="Asa Jasa: Solusi Legal, Sertifikasi & IT Development">
       <div>
-        <p>Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi
+        <p data-i18n="footer_note">Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi
           pemerintah lainnya.</p>
         <p>© <span id="tahun">2026</span> Asa Jasa</p>
       </div>
     </div>
   </footer>
 
-  <a class="float" href="#kontak" data-wa="layanan Asa Jasa" aria-label="Chat WhatsApp"><svg aria-hidden="true"
+  <a class="float" href="#kontak" data-wa="layanan Asa Jasa" data-wa-en="Asa Jasa services" aria-label="Chat WhatsApp"><svg aria-hidden="true"
       viewBox="0 0 24 24">
       <use href="#wa" />
     </svg></a>
   <div class="toast" role="status" hidden></div>
 
   <script>
-    /* Daftar harga: [nama, keterangan, harga]. Harga kosong tampil sebagai "Minta penawaran". */
+    /* Daftar harga: [nama ID, ket ID, nama EN, ket EN, harga]. Harga kosong tampil sebagai "Minta penawaran" / "Request a quote". */
     const HARGA = [
-      ["Pendirian PT Perorangan", "Untuk usaha mikro dan kecil, satu pendiri", ""],
-      ["Pendirian PT / CV", "Untuk dua pendiri atau lebih", ""],
-      ["Pendirian PT PMA", "Untuk perusahaan dengan modal asing", ""],
-      ["Pendirian Yayasan", "Untuk lembaga sosial, pendidikan, atau keagamaan", ""],
-      ["Pendirian Koperasi", "Untuk badan usaha bersama berbadan hukum", ""],
-      ["NIB & Perizinan OSS", "NIB dan izin sesuai bidang usaha", ""],
-      ["Pendaftaran Merek", "Penelusuran awal dan pengajuan ke DJKI", ""],
-      ["Sertifikasi Halal BPJPH", "Persiapan dan pendampingan pengajuan", ""],
-      ["Sertifikasi ISO & SNI", "Persiapan dokumen dan pendampingan audit", ""],
-      ["Web Development", "Profil perusahaan, toko online, aplikasi web", ""]
+      ["Pendirian PT Perorangan", "Untuk usaha mikro dan kecil, satu pendiri", "Sole Proprietorship (PT Perorangan)", "For micro and small businesses, single founder", ""],
+      ["Pendirian PT / CV", "Untuk dua pendiri atau lebih", "PT / CV Incorporation", "For two or more founders", ""],
+      ["Pendirian PT PMA", "Untuk perusahaan dengan modal asing", "PT PMA Incorporation", "For foreign-owned companies", ""],
+      ["Pendirian Yayasan", "Untuk lembaga sosial, pendidikan, atau keagamaan", "Foundation (Yayasan) Establishment", "For social, educational, or religious institutions", ""],
+      ["Pendirian Koperasi", "Untuk badan usaha bersama berbadan hukum", "Cooperative (Koperasi) Establishment", "For incorporated member-owned enterprises", ""],
+      ["NIB & Perizinan OSS", "NIB dan izin sesuai bidang usaha", "NIB & OSS Licensing", "NIB and business permits tailored to your sector", ""],
+      ["Pendaftaran Merek", "Penelusuran awal dan pengajuan ke DJKI", "Trademark Registration", "Preliminary search and filing with DJKI", ""],
+      ["Sertifikasi Halal BPJPH", "Persiapan dan pendampingan pengajuan", "BPJPH Halal Certification", "Preparation and application assistance", ""],
+      ["Sertifikasi ISO & SNI", "Persiapan dokumen dan pendampingan audit", "ISO & SNI Certification", "Document preparation and audit support", ""],
+      ["Web Development", "Profil perusahaan, toko online, aplikasi web", "Web Development", "Company profiles, online stores, and web apps", ""]
     ];
-    const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
-    HARGA.forEach(([nama, ket, harga]) => {
-      const li = document.createElement("li"), a = document.createElement("a");
-      a.href = "#kontak"; a.dataset.wa = nama;
-      [["b", nama], ["span", ket], ["em", harga || "Minta penawaran"]].forEach(([t, isi]) => {
-        const e = document.createElement(t); e.textContent = isi; a.append(e);
+    const I18N = {
+      id: {
+        doc_title: "Asa Jasa · Izin Usaha, Sertifikasi & Web Development",
+        doc_desc: "Asa Jasa membantu pendirian perusahaan, perizinan usaha, pendaftaran merek, sertifikasi halal BPJPH, ISO & SNI, serta pembuatan website.",
+        skip: "Lewati ke isi halaman",
+        nav_label: "Menu utama",
+        brand_label: "Asa Jasa, ke bagian atas",
+        lang_label: "Pilih bahasa",
+        menu_open: "Buka menu",
+        menu_close: "Tutup menu",
+        nav_services: "Layanan",
+        nav_steps: "Cara Kerja",
+        nav_price: "Harga",
+        nav_faq: "Tanya Jawab",
+        nav_contact: "Kontak",
+        nav_cta: "Konsultasi Gratis",
+        hero_title: "Izin usaha, sertifikasi, dan website. Diurus Tim Profesional.",
+        hero_lead: "Asa Jasa membantu Anda mendirikan perusahaan, melengkapi izin, mendaftarkan merek, mengurus sertifikasi, sampai membuat website untuk usaha Anda.",
+        hero_cta: "Konsultasi Gratis",
+        hero_more: "Lihat Layanan",
+        hero_note: "Asa Jasa adalah konsultan swasta, bukan instansi pemerintah. Biaya jasa kami terpisah dari biaya resmi negara.",
+        founder_role: "Founder",
+        founder_alt: "Foto Ade Syariful Allam, Founder Asa Jasa",
+        paths_title: "Mulai dari kondisi usaha Anda",
+        paths_intro: "Belum tahu izin apa yang diperlukan? Pilih yang paling mirip, lalu kami bantu petakan langkahnya.",
+        path1_title: "UMKM dan usaha baru",
+        path1_desc: "Pilih bentuk usaha, urus NIB, daftarkan merek, dan siapkan sertifikasi halal.",
+        path1_more: "Tanya untuk usaha baru",
+        path2_title: "Perusahaan berjalan",
+        path2_desc: "Lengkapi izin sektoral, penuhi standar ISO atau SNI, dan perbarui website.",
+        path2_more: "Tanya untuk perusahaan",
+        path3_title: "Investor asing",
+        path3_desc: "Dirikan PT PMA dan urus perizinan usaha sesuai bidang yang dijalankan.",
+        path3_more: "Tanya soal PT PMA",
+        services_title: "Layanan Asa Jasa",
+        services_intro: "Ambil satu layanan saja, atau gabungkan beberapa sekaligus.",
+        svc1_title: "Pendirian Perusahaan",
+        svc1_desc: "Pendirian PT, PT Perorangan, CV, dan PT PMA, dari pemilihan nama sampai dokumen perusahaan siap dipakai.",
+        svc2_title: "Perizinan Usaha",
+        svc2_desc: "NIB lewat OSS dan izin khusus sesuai bidang, misalnya restoran, kafe, klinik, dan apotek.",
+        svc2_tag3: "Izin sektoral",
+        svc3_title: "HAKI & Pendaftaran Merek",
+        svc3_desc: "Lindungi nama dan logo usaha Anda. Kami bantu penelusuran awal dan pengajuan ke DJKI.",
+        svc3_tag1: "Merek",
+        svc3_tag2: "Hak cipta",
+        svc3_tag3: "Paten",
+        svc4_title: "Sertifikasi Halal BPJPH",
+        svc4_desc: "Pendampingan pengajuan sertifikat halal ke BPJPH, dari data bahan dan proses produksi hingga pemeriksaan.",
+        svc4_tag3: "Produk & usaha kuliner",
+        svc5_title: "Sertifikasi ISO & SNI",
+        svc5_desc: "Persiapan dokumen dan pendampingan audit agar sistem kerja atau produk Anda memenuhi standar.",
+        svc5_tag3: "Pendampingan audit",
+        svc6_title: "Web Development",
+        svc6_desc: "Pembuatan website profil perusahaan, toko online, dan aplikasi web yang nyaman dibuka di HP.",
+        svc6_tag1: "Profil perusahaan",
+        svc6_tag2: "Toko online",
+        svc6_tag3: "Aplikasi web",
+        svc_more: "Tanya layanan ini",
+        why_title: "Urusan legal dan digital di satu tempat",
+        why1_title: "Satu tim untuk semua",
+        why1_desc: "Izin, sertifikasi, dan website dibahas oleh tim profesional berpengalaman.",
+        why2_title: "Bahasa yang mudah",
+        why2_desc: "Kami jelaskan syarat dan prosesnya tanpa istilah yang membingungkan.",
+        why3_title: "Biaya dijelaskan di awal",
+        why3_desc: "Anda menerima rincian biaya jasa dan biaya resmi sebelum mulai.",
+        why4_title: "Layanan sesuai kebutuhan",
+        why4_desc: "Kami mulai dari kegiatan usaha Anda, lalu menentukan apa yang perlu diurus.",
+        steps_title: "Empat langkah dari tanya sampai selesai",
+        step1_title: "Ceritakan kebutuhan",
+        step1_desc: "Hubungi kami lewat WhatsApp. Konsultasi awal gratis.",
+        step2_title: "Terima penawaran",
+        step2_desc: "Kami kirim daftar syarat, perkiraan waktu, dan rincian biaya.",
+        step3_title: "Kami kerjakan",
+        step3_desc: "Dokumen disiapkan dan diajukan, atau website mulai dibuat.",
+        step4_title: "Serah terima",
+        step4_desc: "Anda menerima hasilnya beserta penjelasan langkah berikutnya.",
+        price_title: "Harga layanan",
+        price_intro: "Pilih layanan untuk meminta rincian biaya lewat WhatsApp.",
+        price_quote: "Minta penawaran",
+        price_note: "Biaya bergantung pada jenis usaha, lokasi, dan kelengkapan dokumen. Biaya resmi negara dihitung terpisah dari biaya jasa.",
+        faq_title: "Pertanyaan yang sering diajukan",
+        faq1_q: "Apakah konsultasi dikenakan biaya?",
+        faq1_a: "Konsultasi awal gratis. Biaya baru berlaku setelah Anda menyetujui penawaran kami.",
+        faq2_q: "Sebaiknya pilih PT, PT Perorangan, atau CV?",
+        faq2_a: "Tergantung jumlah pendiri, skala usaha, dan rencana ke depan. PT Perorangan bisa didirikan satu orang untuk usaha mikro dan kecil, sedangkan PT biasa dan CV memerlukan minimal dua orang.",
+        faq3_q: "Berapa lama prosesnya?",
+        faq3_a: "Setiap layanan berbeda, dan sebagian bergantung pada pemeriksaan instansi atau lembaga terkait. Perkiraan waktunya kami cantumkan di penawaran.",
+        faq4_q: "Siapa yang menerbitkan sertifikat halal?",
+        faq4_a: "Sertifikat halal diterbitkan oleh BPJPH. Asa Jasa membantu persiapan dan pengajuannya.",
+        faq5_q: "Bisakah hanya memesan website?",
+        faq5_a: "Bisa. Web Development dapat dipesan terpisah dari layanan perizinan.",
+        contact_title: "Ceritakan usaha Anda, kami bantu tentukan langkahnya",
+        contact_desc: "Cukup sebutkan jenis usaha dan kebutuhan Anda. Tidak harus tahu nama izinnya.",
+        contact_cta: "Chat WhatsApp",
+        contact_addr: "Alamat",
+        contact_hours: "Jam buka",
+        hours_value: "08.00 - 17.00 WIB",
+        footer_note: "Asa Jasa adalah konsultan swasta dan tidak berafiliasi dengan OSS, BPJPH, DJKI, BSN, maupun instansi pemerintah lainnya.",
+        wa_prefix: "Halo Asa Jasa, saya ingin konsultasi tentang ",
+        wa_missing: "Nomor WhatsApp belum diisi. Tombol ini aktif setelah nomornya ditambahkan."
+      },
+      en: {
+        doc_title: "Asa Jasa · Business Licensing, Certification & Web Development",
+        doc_desc: "Asa Jasa helps with company incorporation, business licensing, trademark registration, BPJPH halal certification, ISO & SNI, and web development.",
+        skip: "Skip to main content",
+        nav_label: "Main menu",
+        brand_label: "Asa Jasa, back to top",
+        lang_label: "Select language",
+        menu_open: "Open menu",
+        menu_close: "Close menu",
+        nav_services: "Services",
+        nav_steps: "How It Works",
+        nav_price: "Pricing",
+        nav_faq: "FAQ",
+        nav_contact: "Contact",
+        nav_cta: "Free Consultation",
+        hero_title: "Business licensing, certification, and websites. Handled by a Professional Team.",
+        hero_lead: "Asa Jasa helps you incorporate your company, obtain business licenses, register trademarks, complete certifications, and build a website for your business.",
+        hero_cta: "Free Consultation",
+        hero_more: "View Services",
+        hero_note: "Asa Jasa is a private consultancy, not a government agency. Our service fees are separate from official government fees.",
+        founder_role: "Founder",
+        founder_alt: "Photo of Ade Syariful Allam, Founder of Asa Jasa",
+        paths_title: "Start from your business stage",
+        paths_intro: "Not sure which licenses you need? Pick the closest fit, and we will help map out your next steps.",
+        path1_title: "MSMEs and new businesses",
+        path1_desc: "Choose your legal entity, obtain your NIB, register your trademark, and prepare halal certification.",
+        path1_more: "Ask about new businesses",
+        path2_title: "Established companies",
+        path2_desc: "Complete sector-specific permits, meet ISO or SNI standards, and upgrade your website.",
+        path2_more: "Ask for your company",
+        path3_title: "Foreign investors",
+        path3_desc: "Establish a PT PMA and secure business licenses tailored to your industry.",
+        path3_more: "Ask about PT PMA",
+        services_title: "Asa Jasa Services",
+        services_intro: "Choose a single service, or bundle several together.",
+        svc1_title: "Company Incorporation",
+        svc1_desc: "Incorporation of PT, Sole Proprietorship (PT Perorangan), CV, and PT PMA—from name reservation to ready-to-use company deeds.",
+        svc2_title: "Business Licensing",
+        svc2_desc: "NIB registration via OSS and sector-specific permits for restaurants, cafes, clinics, pharmacies, and more.",
+        svc2_tag3: "Sector permits",
+        svc3_title: "IP & Trademark Registration",
+        svc3_desc: "Protect your brand name and logo. We handle preliminary searches and filings with DJKI.",
+        svc3_tag1: "Trademark",
+        svc3_tag2: "Copyright",
+        svc3_tag3: "Patent",
+        svc4_title: "BPJPH Halal Certification",
+        svc4_desc: "End-to-end assistance for BPJPH halal certification, from ingredient and production data to inspection.",
+        svc4_tag3: "Food & consumer products",
+        svc5_title: "ISO & SNI Certification",
+        svc5_desc: "Document preparation and audit support so your management system or products meet required standards.",
+        svc5_tag3: "Audit support",
+        svc6_title: "Web Development",
+        svc6_desc: "Custom company profile websites, online stores, and mobile-friendly web applications.",
+        svc6_tag1: "Company profile",
+        svc6_tag2: "Online store",
+        svc6_tag3: "Web app",
+        svc_more: "Inquire about this service",
+        why_title: "Legal and digital needs in one place",
+        why1_title: "One team for everything",
+        why1_desc: "Licensing, certifications, and websites handled by an experienced professional team.",
+        why2_title: "Plain, clear language",
+        why2_desc: "We explain every requirement and process without confusing jargon.",
+        why3_title: "Upfront pricing",
+        why3_desc: "You receive a clear breakdown of service and official fees before we begin.",
+        why4_title: "Tailored to your needs",
+        why4_desc: "We start from your business activities and determine exactly what needs to be processed.",
+        steps_title: "Four steps from inquiry to completion",
+        step1_title: "Share your needs",
+        step1_desc: "Reach out via WhatsApp. Your initial consultation is free.",
+        step2_title: "Receive a proposal",
+        step2_desc: "We send a checklist of requirements, estimated timeline, and fee breakdown.",
+        step3_title: "We handle the work",
+        step3_desc: "Documents are prepared and filed, or your website build gets underway.",
+        step4_title: "Handover",
+        step4_desc: "You receive the completed deliverables along with guidance for next steps.",
+        price_title: "Service pricing",
+        price_intro: "Select a service to request a fee breakdown via WhatsApp.",
+        price_quote: "Request a quote",
+        price_note: "Fees depend on your business type, location, and document readiness. Official government fees are billed separately from service fees.",
+        faq_title: "Frequently asked questions",
+        faq1_q: "Is the initial consultation free?",
+        faq1_a: "Yes, the initial consultation is free. Fees only apply after you approve our proposal.",
+        faq2_q: "Should I choose PT, PT Perorangan, or CV?",
+        faq2_a: "It depends on the number of founders, business scale, and growth plans. PT Perorangan can be formed by one founder for micro and small businesses, while a standard PT or CV requires at least two founders.",
+        faq3_q: "How long does the process take?",
+        faq3_a: "Timelines vary by service and partially depend on government or certification body reviews. Estimated timeframes are always included in our proposal.",
+        faq4_q: "Who issues the halal certificate?",
+        faq4_a: "Halal certificates are issued by BPJPH. Asa Jasa assists with preparation and submission.",
+        faq5_q: "Can I order just a website?",
+        faq5_a: "Yes. Web Development can be ordered separately from our licensing services.",
+        contact_title: "Tell us about your business, and we will help map the next steps",
+        contact_desc: "Just share your business type and what you need—no need to know the exact permit names.",
+        contact_cta: "Chat on WhatsApp",
+        contact_addr: "Address",
+        contact_hours: "Hours",
+        hours_value: "8:00 AM - 5:00 PM WIB",
+        footer_note: "Asa Jasa is a private consultancy and is not affiliated with OSS, BPJPH, DJKI, BSN, or any other government agency.",
+        wa_prefix: "Hello Asa Jasa, I would like to consult about ",
+        wa_missing: "WhatsApp number is not set yet. This button will activate once a number is added."
+      }
+    };
+
+    const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+    const nav = $("#nav"), menu = $(".menu");
+    let currentLang = "id";
+    let timer;
+
+    function renderPricing(lang) {
+      const list = $("#daftar-harga");
+      const t = I18N[lang];
+      list.innerHTML = "";
+      HARGA.forEach(([namaId, ketId, namaEn, ketEn, harga]) => {
+        const nama = lang === "en" ? namaEn : namaId;
+        const ket = lang === "en" ? ketEn : ketId;
+        const li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#kontak";
+        a.dataset.wa = namaId;
+        a.dataset.waEn = namaEn;
+        [["b", nama], ["span", ket], ["em", harga || t.price_quote]].forEach(([tag, isi]) => {
+          const e = document.createElement(tag);
+          e.textContent = isi;
+          a.append(e);
+        });
+        li.append(a);
+        list.append(li);
       });
-      li.append(a); $("#daftar-harga").append(li);
-    });
+    }
+
+    function updateWhatsAppLinks(lang) {
+      const t = I18N[lang];
+      $$("[data-wa]").forEach(a => {
+        const topic = lang === "en" ? (a.dataset.waEn || a.dataset.wa) : a.dataset.wa;
+        if (USAHA.whatsapp) {
+          a.href = "https://wa.me/" + USAHA.whatsapp + "?text=" + encodeURIComponent(t.wa_prefix + topic + ".");
+          a.target = "_blank";
+          a.rel = "noopener";
+        } else {
+          a.href = "#kontak";
+          a.removeAttribute("target");
+          a.removeAttribute("rel");
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "en" ? "en" : "id";
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = t.doc_title;
+      const metaDesc = $('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", t.doc_desc);
+
+      $$("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      $(".brand").setAttribute("aria-label", t.brand_label);
+      nav.setAttribute("aria-label", t.nav_label);
+      $(".lang").setAttribute("aria-label", t.lang_label);
+      $(".founder img").setAttribute("alt", t.founder_alt);
+      const isOpen = nav.classList.contains("open");
+      menu.setAttribute("aria-label", isOpen ? t.menu_close : t.menu_open);
+
+      const jamEl = $('[data-info="jam"]');
+      if (jamEl) jamEl.textContent = currentLang === "en" ? t.hours_value : USAHA.jam;
+
+      $$("[data-set-lang]").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.setLang === currentLang ? "true" : "false");
+      });
+
+      renderPricing(currentLang);
+      updateWhatsAppLinks(currentLang);
+      try { localStorage.setItem("asajasa_lang", currentLang); } catch (e) {}
+    }
 
     $$("[data-info]").forEach(e => {
       const k = e.dataset.info, v = USAHA[k];
@@ -1212,24 +1511,35 @@
       else e.parentElement.remove(); // data kosong tidak ditampilkan
     });
 
-    let timer;
-    $$("[data-wa]").forEach(a => {
-      if (USAHA.whatsapp) {
-        a.href = "https://wa.me/" + USAHA.whatsapp + "?text=" + encodeURIComponent("Halo Asa Jasa, saya ingin konsultasi tentang " + a.dataset.wa + ".");
-        a.target = "_blank"; a.rel = "noopener";
-      } else a.addEventListener("click", ev => {
+    document.addEventListener("click", ev => {
+      const waLink = ev.target.closest("[data-wa]");
+      if (waLink && !USAHA.whatsapp) {
         ev.preventDefault();
-        const t = $(".toast"); t.textContent = "Nomor WhatsApp belum diisi. Tombol ini aktif setelah nomornya ditambahkan.";
-        t.hidden = false; clearTimeout(timer); timer = setTimeout(() => t.hidden = true, 4000);
-      });
+        const t = $(".toast");
+        t.textContent = I18N[currentLang].wa_missing;
+        t.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => t.hidden = true, 4000);
+      }
+      const langBtn = ev.target.closest("[data-set-lang]");
+      if (langBtn) setLang(langBtn.dataset.setLang);
     });
 
-    const nav = $("#nav"), menu = $(".menu");
-    const setMenu = buka => { nav.classList.toggle("open", buka); menu.setAttribute("aria-expanded", buka); menu.setAttribute("aria-label", buka ? "Tutup menu" : "Buka menu"); };
+    const setMenu = buka => {
+      const t = I18N[currentLang];
+      nav.classList.toggle("open", buka);
+      menu.setAttribute("aria-expanded", buka);
+      menu.setAttribute("aria-label", buka ? t.menu_close : t.menu_open);
+    };
     menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
     nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
     $("#tahun").textContent = new Date().getFullYear();
+
+    const paramLang = new URLSearchParams(location.search).get("lang");
+    let savedLang = "id";
+    try { savedLang = localStorage.getItem("asajasa_lang") || "id"; } catch (e) {}
+    setLang(paramLang === "en" || paramLang === "id" ? paramLang : savedLang);
   </script>
 </body>
 
