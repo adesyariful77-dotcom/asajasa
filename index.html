@@ -372,9 +372,69 @@
 
     /* Pembuka */
     .hero {
+      position: relative;
+      isolation: isolate;
       background: linear-gradient(115deg, var(--navy) 30%, #052259);
       color: #dbe5fa;
       overflow: hidden
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      will-change: transform
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: -4% 0;
+      width: 100%;
+      height: 108%;
+      object-fit: cover;
+      object-position: center 25%;
+      opacity: 0;
+      transform: scale(1.02) translate3d(0, 0, 0);
+      filter: brightness(85%) contrast(115%) saturate(105%);
+      transition: opacity 1s ease-in-out;
+      will-change: opacity, transform
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+      animation: heroKenBurns 6.5s ease-out forwards
+    }
+
+    .hero-slide.is-prev {
+      opacity: 0;
+      z-index: 0
+    }
+
+    @keyframes heroKenBurns {
+      0% {
+        transform: scale(1.02) translate3d(0, 0, 0)
+      }
+      100% {
+        transform: scale(1.1) translate3d(-1.2%, -1%, 0)
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(108deg, rgba(4, 26, 68, .92) 22%, rgba(5, 34, 89, .76) 58%, rgba(4, 26, 68, .62) 100%)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide {
+        transition: none;
+        animation: none !important;
+        transform: none !important
+      }
     }
 
     .hero .wrap {
@@ -1351,6 +1411,13 @@
 
   <main id="utama">
     <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-slide is-active" src="gambar/hero-bg-1.jpg" alt="">
+        <img class="hero-slide" src="gambar/hero-bg-2.jpg" alt="" loading="lazy">
+        <img class="hero-slide" src="gambar/hero-bg-3.jpg" alt="" loading="lazy">
+        <img class="hero-slide" src="gambar/hero-bg-4.jpg" alt="" loading="lazy">
+        <div class="hero-overlay"></div>
+      </div>
       <div class="wrap">
         <div>
           <h1><span class="accent" data-i18n="hero_title_hi">Izin usaha, sertifikasi, dan website.</span> <span data-i18n="hero_title_rest">Diurus Tim Profesional.</span></h1>
@@ -2368,6 +2435,45 @@
         })
         .catch(() => {});
     }
+
+    (() => {
+      const hero = document.querySelector(".hero");
+      const bg = hero && hero.querySelector(".hero-bg");
+      const slides = hero ? [...hero.querySelectorAll(".hero-slide")] : [];
+      if (!slides.length) return;
+
+      let idx = 0;
+      const SLIDE_MS = 5000;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      setInterval(() => {
+        const prev = slides[idx];
+        idx = (idx + 1) % slides.length;
+        const next = slides[idx];
+        slides.forEach(s => s.classList.remove("is-prev"));
+        prev.classList.remove("is-active");
+        prev.classList.add("is-prev");
+        void next.offsetWidth;
+        next.classList.add("is-active");
+      }, SLIDE_MS);
+
+      if (bg && !reducedMotion.matches) {
+        let ticking = false;
+        const updateParallax = () => {
+          ticking = false;
+          const rect = hero.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          const progress = Math.min(Math.max(-rect.top / (rect.height || 1), 0), 1);
+          bg.style.transform = `translate3d(0, ${(progress * 42).toFixed(1)}px, 0)`;
+        };
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateParallax);
+          }
+        }, { passive: true });
+      }
+    })();
   </script>
 </body>
 
