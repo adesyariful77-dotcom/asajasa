@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/artikel?mode=sitemap" },
     { "source": "/artikel", "destination": "/api/artikel?mode=daftar" },
+    { "source": "/artikel/", "destination": "/api/artikel?mode=daftar" },
     { "source": "/artikel/foto/:id", "destination": "/api/artikel?mode=foto&id=:id" },
     { "source": "/artikel/:slug", "destination": "/api/artikel?mode=halaman&slug=:slug" }
   ]
