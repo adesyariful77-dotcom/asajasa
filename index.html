@@ -1776,7 +1776,7 @@
 
   <script src="articles-data.js"></script>
   <script>
-    /* Daftar harga: [nama ID, ket ID, nama EN, ket EN, harga]. Harga kosong tampil sebagai "Minta penawaran" / "Request a quote". */
+    /* Daftar harga: [nama ID, ket ID, nama EN, ket EN, harga, harga EN (opsional)]. Harga kosong tampil sebagai "Minta penawaran" / "Request a quote". */
     const HARGA = [
       ["Pendirian PT Perorangan", "Untuk usaha mikro dan kecil, satu pendiri", "Sole Proprietorship (PT Perorangan)", "For micro and small businesses, single founder", ""],
       ["Pendirian PT / CV", "Untuk dua pendiri atau lebih", "PT / CV Incorporation", "For two or more founders", ""],
@@ -1787,7 +1787,8 @@
       ["Pendaftaran Merek", "Penelusuran awal dan pengajuan ke DJKI", "Trademark Registration", "Preliminary search and filing with DJKI", ""],
       ["Sertifikasi Halal BPJPH", "Persiapan dan pendampingan pengajuan", "BPJPH Halal Certification", "Preparation and application assistance", ""],
       ["Sertifikasi ISO & SNI", "Persiapan dokumen dan pendampingan audit", "ISO & SNI Certification", "Document preparation and audit support", ""],
-      ["Web Development", "Profil perusahaan, toko online, aplikasi web", "Web Development", "Company profiles, online stores, and web apps", ""]
+      ["Website Profil Perusahaan", "Promo Akhir Tahun", "Company Profile Website", "Year-End Promo", "Mulai Rp750 ribu", "From Rp750,000"],
+      ["Web Development", "Toko online dan aplikasi web", "Web Development", "Online stores and web apps", ""]
     ];
 
     const I18N = {
@@ -2045,7 +2046,8 @@
       const list = $("#daftar-harga");
       const t = I18N[lang];
       list.innerHTML = "";
-      HARGA.forEach(([namaId, ketId, namaEn, ketEn, harga]) => {
+      HARGA.forEach(([namaId, ketId, namaEn, ketEn, hargaId, hargaEn]) => {
+        const harga = lang === "en" ? (hargaEn || hargaId) : hargaId;
         const nama = lang === "en" ? namaEn : namaId;
         const ket = lang === "en" ? ketEn : ketId;
         const li = document.createElement("li"), a = document.createElement("a");
