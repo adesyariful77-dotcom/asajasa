@@ -1,7 +1,14 @@
 // Vercel Serverless Function untuk menyimpan & membaca data Artikel dan Logo Mitra
 // Menggunakan Upstash Redis / Vercel KV REST API (tanpa dependensi npm tambahan).
 
+const crypto = require("crypto");
+
 const KEY = "asajasa_site_data_v1";
+
+function samePassword(a, b) {
+  const hash = v => crypto.createHash("sha256").update(String(v)).digest();
+  return crypto.timingSafeEqual(hash(a), hash(b));
+}
 
 function getRedisConfig() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
@@ -61,9 +68,18 @@ module.exports = async function handler(req, res) {
   if (req.method === "POST") {
     try {
       const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-      const expectedPass = process.env.ADMIN_PASSWORD || "asajasa2026";
-      if (body.password !== expectedPass) {
+      // Password hanya dari Environment Variable ADMIN_PASSWORD di Vercel. Jangan menulis password di kode.
+      const expectedPass = process.env.ADMIN_PASSWORD;
+      if (!expectedPass) {
+        return res.status(503).json({ ok: false, error: "ADMIN_PASSWORD belum diatur di Vercel." });
+      }
+      if (!samePassword(body.password || "", expectedPass)) {
+        await new Promise(r => setTimeout(r, 800));
         return res.status(401).json({ ok: false, error: "Password admin tidak valid." });
+      }
+
+      if (body.action === "login") {
+        return res.status(200).json({ ok: true });
       }
 
       const existing = (await redisGet(url, token)) || {};

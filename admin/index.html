@@ -626,7 +626,6 @@
       <div class="top-actions" id="top-actions" hidden>
         <a class="btn btn-ghost" href="../index.html#artikel" target="_blank">Lihat Website</a>
         <button type="button" class="btn btn-gold" id="btn-export">Unduh articles-data.js</button>
-        <button type="button" class="btn btn-ghost" id="btn-pass">Ganti Password</button>
         <button type="button" class="btn btn-ghost" id="btn-logout">Keluar</button>
       </div>
     </div>
@@ -642,7 +641,6 @@
       </div>
       <button type="submit" class="btn btn-navy" style="width:100%">Masuk</button>
       <div class="error-msg" id="login-err" hidden>Password salah. Silakan coba lagi.</div>
-      <div class="hint">Password default: <strong>asajasa2026</strong> (dapat diganti setelah masuk).</div>
     </form>
   </section>
 
@@ -821,7 +819,7 @@
 
   <script src="../articles-data.js"></script>
   <script>
-    const PASS_KEY = "asajasa_admin_pass";
+    localStorage.removeItem("asajasa_admin_pass"); // sisa versi lama
     const AUTH_KEY = "asajasa_admin_auth";
     const SESSION_PASS_KEY = "asajasa_admin_session_pass";
     const $ = s => document.querySelector(s);
@@ -836,10 +834,6 @@
       if (!src) return "../gambar/layanan-web.jpg";
       if (/^(https?:|data:|blob:|\/|\.\.)/i.test(src)) return src;
       return "../" + src;
-    }
-
-    function getAdminPass() {
-      return localStorage.getItem(PASS_KEY) || "asajasa2026";
     }
 
     function showToast(msg) {
@@ -896,7 +890,7 @@
         return;
       }
       try {
-        const pass = sessionStorage.getItem(SESSION_PASS_KEY) || getAdminPass();
+        const pass = sessionStorage.getItem(SESSION_PASS_KEY) || "";
         const resp = await fetch("/api/site-data", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -907,7 +901,7 @@
           })
         });
         if (resp.status === 401) {
-          alert("Password admin tidak cocok dengan ADMIN_PASSWORD di server Vercel.");
+          alert("Perubahan belum tersimpan di website: password ditolak server. Klik Keluar, lalu masuk lagi.");
           return;
         }
         if (!resp.ok) throw new Error("Server error " + resp.status);
@@ -934,31 +928,35 @@
       }
     }
 
-    $("#login-form").addEventListener("submit", e => {
+    $("#login-form").addEventListener("submit", async e => {
       e.preventDefault();
       const entered = $("#login-pass").value;
-      if (entered === getAdminPass()) {
+      const btn = $("#login-form button[type=submit]");
+      let status = 0;
+      btn.disabled = true;
+      try {
+        const resp = await fetch("/api/site-data", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "login", password: entered })
+        });
+        status = resp.status;
+      } catch (err) { /* status tetap 0 */ }
+      btn.disabled = false;
+      if (status === 200) {
         sessionStorage.setItem(SESSION_PASS_KEY, entered);
         $("#login-err").hidden = true;
         $("#login-pass").value = "";
         setAuthenticated(true);
       } else {
+        $("#login-err").textContent = status === 401 ? "Password salah. Silakan coba lagi."
+          : status === 503 ? "Password admin belum diatur di Vercel."
+          : "Server tidak bisa dihubungi. Coba lagi sebentar.";
         $("#login-err").hidden = false;
       }
     });
 
     $("#btn-logout").addEventListener("click", () => setAuthenticated(false));
-
-    $("#btn-pass").addEventListener("click", () => {
-      const nextPass = prompt("Masukkan password admin baru (minimal 4 karakter):");
-      if (!nextPass) return;
-      if (nextPass.trim().length < 4) {
-        alert("Password minimal 4 karakter.");
-        return;
-      }
-      localStorage.setItem(PASS_KEY, nextPass.trim());
-      showToast("Password admin berhasil diperbarui.");
-    });
 
     function loadArticles() {
       articles = window.AsaArtikelStore.getAll();
@@ -1458,7 +1456,7 @@
       resetMitraForm();
     });
 
-    if (sessionStorage.getItem(AUTH_KEY) === "1") {
+    if (sessionStorage.getItem(AUTH_KEY) === "1" && sessionStorage.getItem(SESSION_PASS_KEY)) {
       setAuthenticated(true);
     }
   </script>
