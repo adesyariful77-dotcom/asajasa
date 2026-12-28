@@ -1192,6 +1192,25 @@
       text-decoration: underline
     }
 
+    .art-body h3 a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .art-body h3 a:hover {
+      text-decoration: underline
+    }
+
+    a.art-read {
+      text-decoration: none
+    }
+
+    .art-all {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 700
+    }
+
     .art-dots {
       display: flex;
       justify-content: center;
@@ -1680,6 +1699,7 @@
           <div class="art-track" id="daftar-artikel"></div>
         </div>
         <div class="art-dots" id="art-dots" role="tablist" aria-label="Navigasi halaman artikel"></div>
+        <p class="art-all"><a href="/artikel" data-i18n="articles_all">Lihat semua artikel</a></p>
       </div>
     </section>
 
@@ -1899,6 +1919,7 @@
         articles_title: "Artikel & Edukasi",
         articles_intro: "Panduan praktis seputar pendirian usaha, perizinan, sertifikasi, dan pengembangan digital.",
         articles_read: "Baca selengkapnya",
+        articles_all: "Lihat semua artikel",
         articles_empty: "Belum ada artikel yang dipublikasikan.",
         articles_consult: "Konsultasi topik ini",
         articles_prev: "Artikel sebelumnya",
@@ -2011,6 +2032,7 @@
         articles_title: "Articles & Insights",
         articles_intro: "Practical guides on business incorporation, licensing, certification, and digital development.",
         articles_read: "Read more",
+        articles_all: "See all articles (in Indonesian)",
         articles_empty: "No published articles yet.",
         articles_consult: "Consult on this topic",
         articles_prev: "Previous article",
@@ -2239,6 +2261,15 @@
       artPaused = false;
     }
 
+    // Alamat halaman artikel. Aturan yang sama dipakai di api/artikel.js (slugOf).
+    function artikelUrl(art) {
+      const key = String(art.id).replace(/^art-/, "");
+      if (!/^\d+$/.test(key)) return "/artikel/" + encodeURIComponent(key);
+      const words = String(art.title_id || art.title_en || "").trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      const short = words.length > 60 ? words.slice(0, 61).replace(/-[^-]*$/, "") : words;
+      return "/artikel/" + (short ? short + "-" : "") + key;
+    }
+
     function renderArticles(lang) {
       const track = $("#daftar-artikel");
       const dotsWrap = $("#art-dots");
@@ -2292,20 +2323,33 @@
         meta.textContent = [formatArtDate(art.date, lang), art.author].filter(Boolean).join(" • ");
 
         const h3 = document.createElement("h3");
-        h3.textContent = title;
+        // Halaman artikel berbahasa Indonesia; versi Inggris tetap dibuka di jendela kecil.
+        const url = lang === "en" ? "" : artikelUrl(art);
+        if (url) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.textContent = title;
+          h3.append(link);
+        } else {
+          h3.textContent = title;
+        }
 
         const p = document.createElement("p");
         p.textContent = excerpt;
 
-        const btn = document.createElement("button");
-        btn.type = "button";
+        const btn = document.createElement(url ? "a" : "button");
+        if (url) btn.href = url;
+        else btn.type = "button";
         btn.className = "art-read";
         btn.innerHTML = t.articles_read + " <span aria-hidden='true'>&rarr;</span>";
-        btn.addEventListener("click", () => openArtModal(art));
+        btn.setAttribute("aria-label", t.articles_read + ": " + title);
+        if (!url) btn.addEventListener("click", () => openArtModal(art));
 
         slide.style.cursor = "pointer";
         slide.addEventListener("click", e => {
-          if (!e.target.closest("button")) openArtModal(art);
+          if (e.target.closest("a, button")) return;
+          if (url) location.href = url;
+          else openArtModal(art);
         });
 
         body.append(meta, h3, p, btn);
