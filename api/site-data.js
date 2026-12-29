@@ -2,6 +2,7 @@
 // Menggunakan Upstash Redis / Vercel KV REST API (tanpa dependensi npm tambahan).
 
 const crypto = require("crypto");
+const { lightList, keepPhotos } = require("./_foto");
 
 const KEY = "asajasa_site_data_v1";
 
@@ -54,6 +55,15 @@ module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     try {
       const saved = await redisGet(url, token);
+      // Halaman depan memakai ?ringan=1. Halaman admin memakai data lengkap.
+      if (req.query && req.query.ringan) {
+        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
+        return res.status(200).json({
+          configured: true,
+          articles: lightList(saved && saved.articles),
+          mitra: lightList(saved && saved.mitra)
+        });
+      }
       return res.status(200).json({
         configured: true,
         articles: saved && Array.isArray(saved.articles) ? saved.articles : null,
@@ -84,8 +94,8 @@ module.exports = async function handler(req, res) {
 
       const existing = (await redisGet(url, token)) || {};
       const nextData = {
-        articles: Array.isArray(body.articles) ? body.articles : existing.articles || null,
-        mitra: Array.isArray(body.mitra) ? body.mitra : existing.mitra || null,
+        articles: Array.isArray(body.articles) ? keepPhotos(body.articles, existing.articles) : existing.articles || null,
+        mitra: Array.isArray(body.mitra) ? keepPhotos(body.mitra, existing.mitra) : existing.mitra || null,
         updatedAt: new Date().toISOString()
       };
 

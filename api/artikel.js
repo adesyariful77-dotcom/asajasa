@@ -1,16 +1,16 @@
 // Halaman artikel untuk pengunjung dan Google. Isinya diambil dari data yang dikelola lewat halaman admin:
 //   /artikel              daftar semua artikel
 //   /artikel/<alamat>     satu artikel
-//   /artikel/foto/<id>    foto artikel yang diunggah lewat admin
+//   /artikel/foto/<id>    foto artikel atau logo mitra yang diunggah lewat admin
 //   /sitemap.xml          peta situs, otomatis memuat semua artikel yang tayang
 
-const crypto = require("crypto");
+const { parsePhoto, photoUrl } = require("./_foto");
 
 const SITE = "https://www.asajasa.my.id";
 const WA = "6285196115669";
 const KEY = "asajasa_site_data_v1";
 
-async function loadArticles() {
+async function loadData() {
   const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/+$/, "");
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
   if (!url || !token) throw new Error("Database belum dihubungkan");
@@ -19,7 +19,10 @@ async function loadArticles() {
   const { result } = await resp.json();
   const data = typeof result === "string" ? JSON.parse(result) : result;
   if (!data || !Array.isArray(data.articles)) throw new Error("Data artikel kosong");
-  return data.articles.filter(a => a && a.id && a.published !== false && title(a));
+  return {
+    list: data.articles.filter(a => a && a.id && a.published !== false && title(a)),
+    mitra: (Array.isArray(data.mitra) ? data.mitra : []).filter(m => m && m.id && m.published !== false)
+  };
 }
 
 const title = a => String(a.title_id || a.title_en || "").trim();
@@ -45,17 +48,9 @@ function findBySlug(list, slug) {
   return num ? list.find(a => String(a.id) === "art-" + num) : undefined;
 }
 
-function parsePhoto(image) {
-  const m = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=\s]+)$/.exec(image || "");
-  return m && { type: m[1], data: m[2] };
-}
-
 function photoOf(a) {
   const image = String(a.image || "");
-  if (parsePhoto(image)) {
-    const v = crypto.createHash("sha256").update(image).digest("hex").slice(0, 10);
-    return `/artikel/foto/${encodeURIComponent(a.id)}?v=${v}`;
-  }
+  if (parsePhoto(image)) return photoUrl(a);
   if (/^https:\/\//i.test(image)) return image;
   if (/^\/?gambar\//.test(image)) return "/" + image.replace(/^\//, "");
   return "/gambar/layanan-web.jpg";
@@ -219,9 +214,9 @@ module.exports = async function handler(req, res) {
   };
   const html = "text/html; charset=utf-8";
 
-  let list;
+  let list, mitra;
   try {
-    list = await loadArticles();
+    ({ list, mitra } = await loadData());
   } catch (err) {
     console.error(err);
     res.setHeader("Retry-After", "300");
@@ -232,7 +227,7 @@ module.exports = async function handler(req, res) {
   if (mode === "daftar") return send(200, html, listPage(list));
 
   if (mode === "foto") {
-    const a = list.find(x => String(x.id) === String(id));
+    const a = [...list, ...mitra].find(x => String(x.id) === String(id));
     const photo = a && parsePhoto(a.image);
     if (!photo) return send(404, "text/plain; charset=utf-8", "Foto tidak ditemukan");
     return send(200, photo.type, Buffer.from(photo.data, "base64"), "public, max-age=86400, s-maxage=86400");

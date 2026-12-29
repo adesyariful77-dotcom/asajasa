@@ -2043,10 +2043,16 @@
     };
 
     const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+    // Salinan data tayang untuk halaman ini, terpisah dari data yang dipakai halaman admin.
+    const WEB_KEY = "asajasa_web_v1";
+    let webData = null;
+    try { webData = JSON.parse(localStorage.getItem(WEB_KEY)); } catch (e) {}
+    const webList = (name, store) => (webData && Array.isArray(webData[name]) ? webData[name] : store.getPublished());
+
     function renderMitra() {
       const mitraTrack = $("#daftar-mitra");
       if (!mitraTrack || !window.AsaMitraStore) return;
-      const list = window.AsaMitraStore.getPublished();
+      const list = webList("mitra", window.AsaMitraStore);
       mitraTrack.innerHTML = "";
       if (!list.length) return;
       [...list, ...list].forEach((item, idx) => {
@@ -2276,7 +2282,7 @@
       const t = I18N[lang];
       if (!track || !window.AsaArtikelStore) return;
 
-      artList = window.AsaArtikelStore.getPublished();
+      artList = webList("articles", window.AsaArtikelStore);
       track.innerHTML = "";
       dotsWrap.innerHTML = "";
 
@@ -2423,15 +2429,6 @@
       renderArticles(currentLang);
     });
 
-    window.addEventListener("storage", e => {
-      if (e.key === window.AsaArtikelStore.STORAGE_KEY) {
-        renderArticles(currentLang);
-      }
-      if (e.key === window.AsaMitraStore.STORAGE_KEY) {
-        renderMitra();
-      }
-    });
-
     $$("[data-info]").forEach(e => {
       const k = e.dataset.info, v = USAHA[k];
       if (v) e.textContent = k === "whatsapp" ? "0" + v.slice(2, 5) + "-" + v.slice(5, 9) + "-" + v.slice(9) : v;
@@ -2474,18 +2471,15 @@
     setLang(paramLang === "en" || paramLang === "id" ? paramLang : savedLang);
 
     if (/^https?:$/.test(location.protocol)) {
-      fetch("/api/site-data", { cache: "no-store" })
+      fetch("/api/site-data?ringan=1", { cache: "no-store" })
         .then(r => (r.ok ? r.json() : null))
         .then(data => {
           if (!data || !data.configured) return;
-          if (Array.isArray(data.articles)) {
-            window.AsaArtikelStore.saveAll(data.articles);
-            renderArticles(currentLang);
-          }
-          if (Array.isArray(data.mitra)) {
-            window.AsaMitraStore.saveAll(data.mitra);
-            renderMitra();
-          }
+          const before = webData || {};
+          webData = { articles: data.articles, mitra: data.mitra };
+          try { localStorage.setItem(WEB_KEY, JSON.stringify(webData)); } catch (e) {}
+          if (JSON.stringify(before.articles) !== JSON.stringify(data.articles)) renderArticles(currentLang);
+          if (JSON.stringify(before.mitra) !== JSON.stringify(data.mitra)) renderMitra();
         })
         .catch(() => {});
     }
