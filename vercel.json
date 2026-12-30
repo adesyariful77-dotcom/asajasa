@@ -1,9 +1,14 @@
 {
+  "redirects": [
+    {"source": "/:path((?!googlea754fa36866986d9\\.html).*)", "has": [{"type": "host", "value": "www.asajasa.my.id"}], "destination": "https://www.asajasa.com/:path", "permanent": true},
+    {"source": "/:path((?!googlea754fa36866986d9\\.html).*)", "has": [{"type": "host", "value": "asajasa.my.id"}], "destination": "https://www.asajasa.com/:path", "permanent": true},
+    {"source": "/:path((?!googlea754fa36866986d9\\.html).*)", "has": [{"type": "host", "value": "asajasa.com"}], "destination": "https://www.asajasa.com/:path", "permanent": true}
+  ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/artikel?mode=sitemap" },
-    { "source": "/artikel", "destination": "/api/artikel?mode=daftar" },
-    { "source": "/artikel/", "destination": "/api/artikel?mode=daftar" },
-    { "source": "/artikel/foto/:id", "destination": "/api/artikel?mode=foto&id=:id" },
-    { "source": "/artikel/:slug", "destination": "/api/artikel?mode=halaman&slug=:slug" }
+    {"source": "/sitemap.xml", "destination": "/api/artikel?mode=sitemap"},
+    {"source": "/artikel", "destination": "/api/artikel?mode=daftar"},
+    {"source": "/artikel/", "destination": "/api/artikel?mode=daftar"},
+    {"source": "/artikel/foto/:id", "destination": "/api/artikel?mode=foto&id=:id"},
+    {"source": "/artikel/:slug", "destination": "/api/artikel?mode=halaman&slug=:slug"}
   ]
 }

@@ -6,7 +6,7 @@
 
 const { parsePhoto, photoUrl } = require("./_foto");
 
-const SITE = "https://www.asajasa.my.id";
+const SITE = "https://www.asajasa.com";
 const WA = "6285196115669";
 const KEY = "asajasa_site_data_v1";
 
